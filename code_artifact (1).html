@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>நாமக்கல் மாவட்டப் பள்ளிக்கல்வித் துறை | 12-ஆம் வகுப்பு - 100% தேர்ச்சி இணையவழித் தேர்வு மையம்</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Tamil & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(30, 58, 138, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Official Header -->
+    <header class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-7 sm:py-9 text-center">
+            <!-- Department Badge -->
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-blue-100 mb-3">
+                <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+                </svg>
+                <span>நாமக்கல் மாவட்டப் பள்ளிக்கல்வித் துறை</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug mb-3">
+                12-ஆம் வகுப்பு இணையவழி ஒரு மதிப்பெண் தேர்வு மையம்
+            </h1>
+
+            <!-- 100% Pass Motto Banner -->
+            <div class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-900 font-bold text-sm sm:text-base px-5 py-2.5 rounded-2xl shadow-md border border-amber-200 mt-1">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-blue-900 text-amber-300 text-xs font-extrabold">
+                    100%
+                </span>
+                <span>12-ஆம் வகுப்பில் 100% தேர்ச்சியைப் பெற்றிட உருவாக்கப்பட்ட சிறப்புத் தேர்வுகள்</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+        
+        <!-- Controls & Progress Bar Section -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6 mb-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                
+                <!-- Medium Switcher Tabs -->
+                <div class="flex p-1.5 bg-slate-100 rounded-xl w-full lg:w-auto" role="tablist">
+                    <button id="btn-tm" onclick="switchMedium('TM')" 
+                        class="flex-1 lg:flex-none px-5 py-2.5 rounded-lg text-sm sm:text-base font-bold transition-all bg-blue-700 text-white shadow-sm">
+                        தமிழ் வழி (TM)
+                    </button>
+                    <button id="btn-em" onclick="switchMedium('EM')" 
+                        class="flex-1 lg:flex-none px-5 py-2.5 rounded-lg text-sm sm:text-base font-bold transition-all text-slate-600 hover:text-slate-900">
+                        English Medium (EM)
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative flex-grow max-w-md w-full">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="searchInput" oninput="renderExams()" 
+                        placeholder="பாடத்தின் பெயரைத் தேடவும் (எ.கா: கணிதம், Physics)..." 
+                        class="block w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Student Progress Indicator -->
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-sm text-slate-600">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span>உங்கள் தேர்வு முன்னேற்றம்: <strong id="progressText" class="text-slate-900">0 / 14 தேர்வுகள் முடிந்துள்ளன</strong></span>
+                </div>
+                <div class="w-full sm:w-64 bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progressBar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Instruction Banner -->
+        <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-3.5 mb-6 flex items-start sm:items-center gap-3 text-xs sm:text-sm text-blue-900">
+            <svg class="w-5 h-5 text-blue-600 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p>
+                <strong>வழிகாட்டுதல்:</strong> கீழே உள்ள <strong>"தேர்வு எழுதுக"</strong> பொத்தானை அழுத்தி Google Form வழியாகத் தேர்வை எழுதவும். தேர்வு முடித்தவுடன் <strong>"முடிந்தது எனக் குறி"</strong> என்பதை அழுத்தி உங்கள் பயிற்சியைச் சேமித்துக்கொள்ளலாம்.
+            </p>
+        </div>
+
+        <!-- Exam Cards Grid -->
+        <div id="examGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Cards will be dynamically injected here -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-100 text-slate-400 mb-3">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">பாடம் எதுவும் கண்டறியப்படவில்லை</h3>
+            <p class="text-sm text-slate-500 mt-1">வேறு பெயரை உள்ளிட்டுத் தேடவும் அல்லது தேடலை அழிக்கவும்.</p>
+            <button onclick="clearSearch()" class="mt-4 px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 transition">
+                அனைத்துப் பாடங்களையும் காட்டு
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Toast Notification (Replaces alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toastMessage">நிலை மாற்றப்பட்டது</span>
+        </div>
+    </div>
+
+    <!-- Official Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-10">
+        <div class="max-w-6xl mx-auto px-4 py-6 text-center">
+            <p class="text-sm sm:text-base font-bold text-slate-800">
+                நாமக்கல் மாவட்டப் பள்ளிக்கல்வித் துறை
+            </p>
+            <p class="text-xs sm:text-sm text-blue-700 font-semibold mt-1">
+                12-ஆம் வகுப்பில் 100% தேர்ச்சியைப் பெற்றிட மாணவர்களுக்காக உருவாக்கப்பட்ட இணையவழித் தேர்வுத் தளம்
+            </p>
+            <p class="text-xs text-slate-400 mt-2">
+                அனைத்து 12-ஆம் வகுப்பு மாணவர்களும் தேர்வில் வெற்றி பெற மனமார்ந்த வாழ்த்துகள்!
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Complete Exam Dataset from Spreadsheet (TM & EM)
+        const examData = {
+            TM: [
+                { id: 'tm-1', no: 1, subject: 'தமிழ்', portion: 'இயல் 1, 2, 3', medium: 'தமிழ் வழி', link: 'https://docs.google.com/forms/d/e/1FAIpQLSehJFd-absX3yMEAfdWj4vjDa6Z8wXTDIuuNhlUOEcBUIdAbw/viewform?usp=header' },
+                { id: 'tm-2', no: 2, subject: 'ENGLISH', portion: 'QUARTERLY', medium: 'ENGLISH', link: 'https://forms.gle/1LV6Ck3JKPtCePGa8' },
+                { id: 'tm-3', no: 3, subject: 'இயற்பியல்', portion: 'QUARTERLY PORTION LN 01-06', medium: 'தமிழ் வழி', link: 'https://docs.google.com/forms/d/e/1FAIpQLSf0gDVRIbqUz-Or9cvge10Y2J1ZF9oOcT7H_6fMq6oZA5tqDQ/viewform?usp=publish-editor' },
+                { id: 'tm-4', no: 4, subject: 'வேதியியல்', portion: 'LESSON No: 1,2,3,4,6,7,8,11,12', medium: 'தமிழ் வழி', link: 'https://docs.google.com/forms/d/e/1FAIpQLSe3ScUCKXiQGoqavapZe_rPQoHtVSPpBjJn0XSwMsoBkpwN-w/viewform?usp=dialog' },
+                { id: 'tm-5', no: 5, subject: 'கணிதம்', portion: 'பாடம் 1-6', medium: 'தமிழ் வழி', link: 'https://forms.gle/dDd8qqmUE2Vavq7B6' },
+                { id: 'tm-6', no: 6, subject: 'உயிரியல் விலங்கியல்', portion: 'QUARTERLY', medium: 'தமிழ் வழி', link: 'https://forms.gle/731EhX6zfcywSBGi6' },
+                { id: 'tm-7', no: 7, subject: 'விலங்கியல்', portion: 'QUARTERLY', medium: 'தமிழ் வழி', link: 'https://forms.gle/MN99FVnFVswFvVKCA' },
+                { id: 'tm-8', no: 8, subject: 'வரலாறு', portion: 'காலாண்டு தேர்வு பகுதி பாடம் 1 முதல் 9 வரை', medium: 'தமிழ் வழி', link: 'https://docs.google.com/forms/d/e/1FAIpQLSdlpUc6-mrdNcprD1XV0n70LEYsVTl1HFJpEsieIUkA7Ru2PQ/viewform?usp=header' },
+                { id: 'tm-9', no: 9, subject: 'கணக்குப்பதிவியல்', portion: 'காலாண்டு தேர்வு வரை', medium: 'தமிழ் வழி', link: 'https://docs.google.com/forms/d/e/1FAIpQLSfHjkh5sCVFcb-vP4XpkB0F12FW9PA0hGfxokGx-YsUieuzwg/viewform?usp=publish-editor' },
+                { id: 'tm-10', no: 10, subject: 'வணிகவியல்', portion: 'காலாண்டு', medium: 'தமிழ் வழி', link: 'https://docs.google.com/forms/d/e/1FAIpQLSfo6a7Dk7gE_AwiW6Q2Yng6SGq8hla3DNEOiCFSx2iZs_Llzg/viewform?usp=publish-editor' },
+                { id: 'tm-11', no: 11, subject: 'கணினி பயன்பாடுகள்', portion: '1-10 பாடம்', medium: 'தமிழ்வழி', link: 'https://forms.gle/Sv1msUN5UFzseQkE8' },
+                { id: 'tm-12', no: 12, subject: 'பொருளியியல்', portion: 'LESSON - 01 TO 08', medium: 'தமிழ்வழி', link: 'https://docs.google.com/forms/d/e/1FAIpQLSftL8uJ3hX4XeMbKyKJdh5P5Oy7EM5cAFi182uGnAhvaGS-jg/viewform?usp=publish-editor' },
+                { id: 'tm-13', no: 13, subject: 'உயிரியல் தாவரவியல்', portion: 'LESSON 1 TO 6', medium: 'தமிழ்வழி', link: 'https://docs.google.com/forms/d/1qVKA4e1mhtjXvsFkR_jOOYfJ8u1Me0uROHuk-ZVV_w4/edit' },
+                { id: 'tm-14', no: 14, subject: 'கணினி அறிவியல்', portion: 'காலாண்டு தேர்வு வரை', medium: 'தமிழ்வழி', link: 'https://forms.gle/YQknaawW3j9YiFqh6' }
+            ],
+            EM: [
+                { id: 'em-1', no: 1, subject: 'தமிழ்', portion: 'இயல் 1, 2, 3', medium: 'தமிழ் வழி', link: 'https://docs.google.com/forms/d/e/1FAIpQLSehJFd-absX3yMEAfdWj4vjDa6Z8wXTDIuuNhlUOEcBUIdAbw/viewform?usp=header' },
+                { id: 'em-2', no: 2, subject: 'ENGLISH', portion: 'QUARTERLY', medium: 'ENGLISH MEDIUM', link: 'https://forms.gle/1LV6Ck3JKPtCePGa8' },
+                { id: 'em-3', no: 3, subject: 'PHYSICS', portion: 'QUARTERLY EXAM PORTION LN 01-06', medium: 'ENGLISH MEDIUM', link: 'https://docs.google.com/forms/d/e/1FAIpQLScA62o69EY7I8zEV6xj4vcRVFGH45KAzDwB-61uhGkydO__Bw/viewform?usp=header' },
+                { id: 'em-4', no: 4, subject: 'Maths', portion: 'Chapter 1 - 6', medium: 'ENGLISH MEDIUM', link: 'https://forms.gle/P3JUf2V1M9nsGeBj9' },
+                { id: 'em-5', no: 5, subject: 'History', portion: 'Quarterly exam portion Lesson 1 to 9', medium: 'ENGLISH MEDIUM', link: 'https://docs.google.com/forms/d/e/1FAIpQLSe-82X8kf2cpBN1f_pebTce-Q0gpjY2Dsa-2j2pCZvSaO-hhw/viewform?usp=header' },
+                { id: 'em-6', no: 6, subject: 'COMPUTER APPLICATION', portion: 'LESSON 1-10', medium: 'ENGLISH MEDIUM', link: 'https://forms.gle/xMZYajczoEjxKEbk7' },
+                { id: 'em-7', no: 7, subject: 'COMMERCE', portion: 'LESSON 1-18', medium: 'ENGLISH MEDIUM', link: 'https://forms.gle/e8JzneqUmJujg4PXA' },
+                { id: 'em-8', no: 8, subject: 'BIO ZOO', portion: 'QUARTERLY', medium: 'ENGLISH MEDIUM', link: 'https://forms.gle/7PDD15aZVXcRgSL18' },
+                { id: 'em-9', no: 9, subject: 'ZOOLOGY', portion: 'QUARTERLY', medium: 'ENGLISH MEDIUM', link: 'https://forms.gle/c3XbCvTvZzUYC1p99' },
+                { id: 'em-10', no: 10, subject: 'ECONOMICS', portion: 'LESSON - 01 TO 08', medium: 'ENGLISH MEDIUM', link: 'https://docs.google.com/forms/d/e/1FAIpQLSdHMw8uiM1rG6zDINxOFevW_ItzhHNB7XcNtxYrFzHRkwfQrg/viewform?usp=publish-editor' },
+                { id: 'em-11', no: 11, subject: 'BIO BOT', portion: 'LESSON 1 TO 6', medium: 'ENGLISH MEDIUM', link: 'https://docs.google.com/forms/d/14hy2OYj2pc_GxOJYLUm6B2D_4EpvAfuNnMxizrvZFYE/edit' },
+                { id: 'em-12', no: 12, subject: 'ACCOUNTANCY', portion: 'LESSON 1-6', medium: 'ENGLISH MEDIUM', link: 'https://docs.google.com/forms/d/e/1FAIpQLSfcvh6JLKFrmPuWs4CI0_g9Okv-xoslnDy8_wv577zlLkhdOw/viewform?usp=sharing&ouid=104823874295576074625' },
+                { id: 'em-13', no: 13, subject: 'COMPUTER SCIENCE', portion: 'QUARTERLY', medium: 'ENGLISH MEDIUM', link: 'https://forms.gle/1qfsdkG1VgHkcjNL8' }
+            ]
+        };
+
+        let currentMedium = 'TM';
+        let completedExams = {};
+
+        // Safely load progress from localStorage
+        try {
+            const saved = localStorage.getItem('namakkal_exam_progress');
+            if (saved) completedExams = JSON.parse(saved);
+        } catch (e) {
+            console.warn('LocalStorage unavailable');
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('namakkal_exam_progress', JSON.stringify(completedExams));
+            } catch (e) {
+                console.warn('Could not save progress');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        function switchMedium(medium) {
+            currentMedium = medium;
+            const btnTm = document.getElementById('btn-tm');
+            const btnEm = document.getElementById('btn-em');
+
+            if (medium === 'TM') {
+                btnTm.className = 'flex-1 lg:flex-none px-5 py-2.5 rounded-lg text-sm sm:text-base font-bold transition-all bg-blue-700 text-white shadow-sm';
+                btnEm.className = 'flex-1 lg:flex-none px-5 py-2.5 rounded-lg text-sm sm:text-base font-bold transition-all text-slate-600 hover:text-slate-900';
+            } else {
+                btnEm.className = 'flex-1 lg:flex-none px-5 py-2.5 rounded-lg text-sm sm:text-base font-bold transition-all bg-blue-700 text-white shadow-sm';
+                btnTm.className = 'flex-1 lg:flex-none px-5 py-2.5 rounded-lg text-sm sm:text-base font-bold transition-all text-slate-600 hover:text-slate-900';
+            }
+            renderExams();
+        }
+
+        function toggleComplete(id, subjectName) {
+            completedExams[id] = !completedExams[id];
+            saveProgress();
+            renderExams();
+            if (completedExams[id]) {
+                showToast(`"${subjectName}" தேர்வு முடிந்ததாகக் குறிக்கப்பட்டது!`);
+            } else {
+                showToast(`"${subjectName}" குறிப்பு நீக்கப்பட்டது.`);
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            renderExams();
+        }
+
+        function updateProgressUI() {
+            const list = examData[currentMedium];
+            const total = list.length;
+            const doneCount = list.filter(item => completedExams[item.id]).length;
+            const percentage = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+            document.getElementById('progressText').textContent = `${doneCount} / ${total} தேர்வுகள் முடிந்துள்ளன (${percentage}%)`;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+        }
+
+        function renderExams() {
+            const grid = document.getElementById('examGrid');
+            const emptyState = document.getElementById('emptyState');
+            const searchInput = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const query = searchInput.value.trim().toLowerCase();
+
+            clearBtn.classList.toggle('hidden', query.length === 0);
+
+            const list = examData[currentMedium];
+            const filtered = list.filter(item => 
+                item.subject.toLowerCase().includes(query) || 
+                item.portion.toLowerCase().includes(query)
+            );
+
+            updateProgressUI();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const isDone = !!completedExams[item.id];
+                return `
+                <div class="card-hover bg-white rounded-2xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-5 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <!-- Top Row: Number & Medium Badge -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-50 text-blue-800 font-extrabold text-sm border border-blue-100">
+                                ${item.no}
+                            </span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg ${item.medium.includes('ENGLISH') ? 'bg-indigo-50 text-indigo-700 border border-indigo-100' : 'bg-amber-50 text-amber-800 border border-amber-200/70'}">
+                                ${item.medium}
+                            </span>
+                        </div>
+
+                        <!-- Subject Title -->
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-2">
+                            ${item.subject}
+                        </h2>
+
+                        <!-- Portion Info -->
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 mb-5">
+                            <span class="block text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-0.5">பாடப் பகுதி (Portion)</span>
+                            <p class="text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+                                ${item.portion}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-2.5 pt-1">
+                        <a href="${item.link}" target="_blank" rel="noopener noreferrer" 
+                            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-sm sm:text-base rounded-xl shadow-sm transition">
+                            <span>தேர்வு எழுதுக</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+
+                        <button onclick="toggleComplete('${item.id}', '${item.subject.replace(/'/g, "\\'")}')" 
+                            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${isDone ? 'bg-emerald-100/80 text-emerald-800 border-emerald-300 hover:bg-emerald-200/70' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                            <svg class="w-4 h-4 ${isDone ? 'text-emerald-600' : 'text-slate-400'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>${isDone ? 'தேர்வு எழுதி முடித்தாயிற்று' : 'முடிந்தது எனக் குறி'}</span>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderExams();
+        });
+    </script>
+</body>
+</html>
