@@ -3,332 +3,921 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TN CS & CA School Portal</title>
+    <title>TN CS & CA கற்றல் தளம் | School Portal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans Tamil & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- அனைத்து இணைப்புகளையும் புதிய டேப்பில் திறக்க வைக்கும் வரி -->
     <base target="_blank">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f0f2f5;
-            color: #333;
-        }
-        .main-header {
-            text-align: center;
-            max-width: 850px;
-            margin: 0 auto 25px auto;
-            background: #ffffff;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-        }
-        .main-header h1 {
-            margin: 0 0 8px 0;
-            color: #1e3a8a;
-            font-size: 26px;
-        }
-        .main-header p {
-            margin: 0;
-            color: #64748b;
-            font-size: 15px;
-        }
-        .tab-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            max-width: 850px;
-            margin: 0 auto 20px auto;
-        }
-        .tab-btn {
-            background-color: #ffffff;
-            border: 2px solid #cbd5e1;
-            padding: 10px 18px;
-            font-size: 15px;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            color: #475569;
-        }
-        .tab-btn:hover {
-            background-color: #e2e8f0;
-        }
-        .tab-btn.active {
-            background-color: #0284c7;
-            color: #ffffff;
-            border-color: #0284c7;
-            box-shadow: 0 3px 6px rgba(2, 132, 199, 0.3);
-        }
-        .content-area {
-            max-width: 850px;
-            margin: 0 auto;
+            font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
         }
         .tab-content {
             display: none;
-            animation: fadeIn 0.3s ease;
+            animation: fadeIn 0.35s ease-out;
         }
         .tab-content.active {
             display: block;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .card {
-            background: #ffffff;
-            padding: 22px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
-            border-left: 5px solid #0284c7;
+        .link-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .card h2 {
-            margin: 0 0 15px 0;
-            font-size: 18px;
-            color: #0f172a;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .link-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 12px;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .link-grid a {
-            display: block;
-            padding: 12px 14px;
-            background-color: #f8fafc;
-            color: #1e293b;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 14.5px;
-            border: 1px solid #e2e8f0;
-            transition: all 0.2s ease;
-        }
-        .link-grid a:hover {
-            background-color: #0284c7;
-            color: #ffffff;
-            border-color: #0284c7;
+        .link-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+            box-shadow: 0 8px 16px -4px rgba(2, 132, 199, 0.15);
+        }
+        .info-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -4px rgba(217, 119, 6, 0.15);
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-600 selection:text-white">
 
-    <header class="main-header">
-        <h1>TN CS & CA கற்றல் தளம்</h1>
-        <p>11 & 12-ஆம் வகுப்பு கணிப்பொறி அறிவியல் மற்றும் பயன்பாடுகள் செயல்முறை விளக்கங்கள்</p>
+    <!-- முகப்புத் தலைப்புப் பகுதி (Header) -->
+    <header class="bg-gradient-to-br from-blue-950 via-blue-900 to-sky-800 text-white shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-8 sm:py-10 text-center">
+            <span class="inline-block bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-1 rounded-full mb-3 tracking-wide shadow-sm">
+                தமிழ்நாடு மாநிலப் பாடத்திட்டம் • 11 & 12-ஆம் வகுப்பு
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+                TN CS & CA கற்றல் தளம்
+            </h1>
+            <p class="text-sky-100 text-sm sm:text-base max-w-2xl mx-auto">
+                கணிப்பொறி அறிவியல் மற்றும் கணிப்பொறி பயன்பாடுகள் செயல்முறை விளக்கங்கள், ஒரு மதிப்பெண் வினாடி வினாக்கள் மற்றும் புத்தக வினா-விடைகள்
+            </p>
+        </div>
     </header>
 
-    <!-- வகுப்பு மற்றும் பாடத் தேர்வு பொத்தான்கள் -->
-    <nav class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab(event, 'cs12')">12 - கணினி அறிவியல்</button>
-        <button class="tab-btn" onclick="switchTab(event, 'ca12')">12 - கணினி பயன்பாடுகள்</button>
-        <button class="tab-btn" onclick="switchTab(event, 'cs11')">11 - கணினி அறிவியல்</button>
-        <button class="tab-btn" onclick="switchTab(event, 'ca11')">11 - கணினி பயன்பாடுகள்</button>
+    <!-- சிறப்பு இணையவழித் தேர்வு மையம் (நாமக்கல் மாவட்டப் பள்ளிக்கல்வித் துறை) -->
+    <section class="max-w-5xl w-full mx-auto px-4 -mt-5 z-10">
+        <a href="code_artifact%20(1).html" class="block bg-gradient-to-r from-amber-50 to-yellow-50 hover:from-amber-100 hover:to-yellow-100 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-md transition-all group">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 text-center sm:text-left">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 text-blue-950 flex items-center justify-center font-black text-lg shrink-0 shadow-sm">
+                        100%
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-amber-800 uppercase tracking-wider">
+                            நாமக்கல் மாவட்டப் பள்ளிக்கல்வித் துறை • அனைத்துப் பாடங்களும்
+                        </div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-blue-900 transition-colors">
+                            12-ஆம் வகுப்பு - 100% தேர்ச்சி இணையவழி ஒரு மதிப்பெண் தேர்வு மையம் (TM & EM)
+                        </h2>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 bg-blue-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shrink-0 group-hover:bg-blue-800 transition">
+                    <span>தேர்வு மையம் திறக்க</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </span>
+            </div>
+        </a>
+    </section>
+
+    <!-- வகுப்பு மற்றும் பாடத் தேர்வு பொத்தான்கள் (Navigation Tabs) -->
+    <nav class="max-w-5xl w-full mx-auto px-4 mt-7 mb-6" aria-label="வகுப்புத் தேர்வு">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 bg-white p-2 rounded-2xl shadow-sm border border-slate-200">
+            <button type="button" class="tab-btn active py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-sky-600 text-white shadow-sm" onclick="switchTab(event, 'cs12')">
+                12 - கணினி அறிவியல்
+            </button>
+            <button type="button" class="tab-btn py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100" onclick="switchTab(event, 'ca12')">
+                12 - கணினி பயன்பாடுகள்
+            </button>
+            <button type="button" class="tab-btn py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100" onclick="switchTab(event, 'cs11')">
+                11 - கணினி அறிவியல்
+            </button>
+            <button type="button" class="tab-btn py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100" onclick="switchTab(event, 'ca11')">
+                11 - கணினி பயன்பாடுகள்
+            </button>
+        </div>
     </nav>
 
-    <main class="content-area">
+    <!-- முதன்மை உள்ளடக்கப் பகுதி -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 pb-12 space-y-6">
 
         <!-- ============================================== -->
-        <!-- 1. 12-ஆம் வகுப்பு - கணினி அறிவியல் -->
+        <!-- 1. 12-ஆம் வகுப்பு - கணினி அறிவியல் (Class 12 CS) -->
         <!-- ============================================== -->
-        <section id="cs12" class="tab-content active">
-            <div class="card">
-                <h2>🔍 தேடல் நெறிமுறைகள் (Searching Algorithms)</h2>
-                <ul class="link-grid">
-                    <li><a href="linear_search_visualizer.html">1. Linear Search</a></li>
-                    <li><a href="binary_search_visualizer.html">2. Binary Search</a></li>
+        <section id="cs12" class="tab-content active space-y-5">
+            
+            <!-- புத்தக வினா-விடைகள் & ஊடாடும் பாடங்கள் -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-purple-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>📚</span> <span>புத்தக வினா-விடைகள் & ஊடாடும் பாடங்கள்</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-purple-50 text-purple-700 px-2.5 py-1 rounded-lg border border-purple-200">
+                        ஆசிரியர்: V. வித்யா (GHSS, நிம்மியம்பட்டு)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li>
+                        <a href="12CS_BookBack_QA_All_Lessons%20.html" class="link-card flex items-center justify-between p-3.5 rounded-xl bg-purple-50/60 hover:bg-purple-600 text-slate-800 hover:text-white border border-purple-200 font-semibold text-sm">
+                            <span>1. 16 பாடங்களின் 226 புத்தக வினா-விடைகள் (படங்களுடன்)</span>
+                            <span>↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="12CS_1_to_16_INTERACTIVE_LESSONS%20to.html" class="link-card flex items-center justify-between p-3.5 rounded-xl bg-purple-50/60 hover:bg-purple-600 text-slate-800 hover:text-white border border-purple-200 font-semibold text-sm">
+                            <span>2. பாடம் 1 முதல் 16 வரை ஊடாடும் பாடங்கள் (Interactive Lessons)</span>
+                            <span>↗</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
 
-            <div class="card">
-                <h2>📊 வரிசையாக்க நெறிமுறைகள் (Sorting Algorithms)</h2>
-                <ul class="link-grid">
-                    <li><a href="bubble_sort_visualizer.html">1. Bubble Sort</a></li>
-                    <li><a href="selection_sort_visualizer.html">2. Selection Sort</a></li>
-                    <li><a href="insertion_sort_visualizer.html">3. Insertion Sort</a></li>
-                    <li><a href="merge_sort_visualizer.html">4. Merge Sort</a></li>
-                    <li><a href="quick_sort_visualizer.html">5. Quick Sort</a></li>
+            <!-- தேடல் நெறிமுறைகள் -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🔍</span> <span>தேடல் நெறிமுறைகள் (Searching Algorithms)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><a href="linear_search_visualizer.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">1. வரிசை முறை தேடல் (Linear Search)</a></li>
+                    <li><a href="binary_search_visualizer.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">2. இருமத் தேடல் (Binary Search)</a></li>
                 </ul>
             </div>
 
-            <div class="card">
-                <h2>📈 பைத்தானில் C++ நிரல்களை இறக்கம் செய்தல் (Importing C++ in Python)</h2>
-                <ul class="link-grid">
-                    <li><a href="class_12_cs_ch_14_importing_c_programs_in_python_bilingual_lab.html">1. பைத்தானில் C++ செய்முறை பயிற்சி</a></li>
+            <!-- வரிசையாக்க நெறிமுறைகள் -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>📊</span> <span>வரிசையாக்க நெறிமுறைகள் (Sorting Algorithms)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <li><a href="bubble_sort_visualizer.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">1. குமிழி வரிசையாக்கம் (Bubble Sort)</a></li>
+                    <li><a href="selection_sort_visualizer.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">2. தேர்ந்தெடுப்பு வரிசையாக்கம் (Selection Sort)</a></li>
+                    <li><a href="insertion_sort_visualizer.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">3. செருகும் வரிசையாக்கம் (Insertion Sort)</a></li>
+                    <li><a href="merge_sort_visualizer.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">4. ஒன்றிணைப்பு வரிசையாக்கம் (Merge Sort)</a></li>
+                    <li><a href="quick_sort_visualizer.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">5. விரைவு வரிசையாக்கம் (Quick Sort)</a></li>
                 </ul>
             </div>
 
-                        <div class="card">
-                <h2>📈 Matplotlib தரவு காட்சிப்படுத்தல்</h2>
-                <ul class="link-grid">
-                    <li><a href="matplotlib_12th_cs_lab.html">1. Matplotlib செய்முறை பயிற்சி</a></li>
-                </ul>
-            </div>
- <div class="card">
-                <h2>🎮 பயிற்சிகள் & தேர்வுகள்</h2>
-                <ul class="link-grid">
-                    <li><a href="12th_cs_last5_neet_model_test (1).html">1. ஒரு மதிப்பெண் பயிற்சி வினாக்கள்</a></li>
+            <!-- செய்முறை ஆய்வகங்கள் & மனவரைபடங்கள் -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-emerald-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>💻</span> <span>பைத்தான் செய்முறை ஆய்வகங்கள் & வளங்கள் (Python Labs)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><button type="button" onclick="showTopicInfo('py_strings')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>1. சரங்கள் கையாளுதல் (String Lab)</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                    <li><button type="button" onclick="showTopicInfo('py_collections')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>2. List, Tuples, Set & Dictionary ஆய்வகம்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                    <li><button type="button" onclick="showTopicInfo('py_oop')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>3. இனக்குழு மற்றும் பொருள்கள் (Classes & Objects)</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                    <li><button type="button" onclick="showTopicInfo('py_sql')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>4. SQLite & SQL தரவுத்தள ஆய்வகம்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                    <li><a href="matplotlib_12th_cs_lab.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">5. Matplotlib தரவு காட்சிப்படுத்தல் ஆய்வகம்</a></li>
+                    <li><a href="class_12_cs_ch_14_importing_c_programs_in_python_bilingual_lab.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">6. பாடம் 14: பைத்தானில் C++ நிரல்களை இறக்குமதி செய்தல்</a></li>
+                    <li><a href="12th_cs_emis_cloud_mindmap%20(2).html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">7. EMIS & Cloud Computing மனவரைபடம் (Mindmap)</a></li>
+                    <li><a href="12%20csspanning%20tree.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">8. Spanning Tree காட்சிப்படுத்தல்</a></li>
+                    <li><a href="Python_Data_Visualization_with_Matplotlib.pdf" class="link-card flex items-center justify-between p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm"><span>9. Matplotlib தரவு காட்சிப்படுத்தல் (PDF)</span><span>📄</span></a></li>
                 </ul>
             </div>
 
-            <div class="card">
-                <h2>🎮 பாட விளையாட்டுகள் & நினைவகச் சோதனைகள்</h2>
-                <ul class="link-grid">
+            <!-- கார்த்திகை தீபம் வினாடி வினாக்கள் (V. சித்ராதேவி) -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-amber-500">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🪔</span> <span>கார்த்திகை தீபம் வினாடி வினாக்கள் (ஒரு மதிப்பெண்)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2.5 py-1 rounded-lg border border-amber-200">
+                        ஆசிரியர்: V. சித்ராதேவி (GHSS, கள்ளிக்குடி)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><a href="Karthigai%20Deepam%20MCQ_%20Class%2012%20CS%20Lessons%2015%20and%2016%20(Colour).html" class="link-card block p-3.5 rounded-xl bg-amber-50/70 hover:bg-amber-600 text-slate-800 hover:text-white border border-amber-200 font-semibold text-sm">1. 🪔 பாடம் 15 & 16: SQL & Pyplot தரவு காட்சிப்படுத்தல் (MCQ)</a></li>
+                </ul>
+            </div>
 
-                    <li><a href="12th_cs_emis_cloud_mindmap (2).html">1. 12  நினைவு மரம் </a></li>
-                    <li><a href="12_english.html">2. 12 CS நினைவு சட்டம்</a></li>
-                    <li><a href="12th_cs_output_battle.html">3. 12 CS கோட்டை தகர்ப்பு </a></li>
- 
+            <!-- பாட விளையாட்டுகள் & நினைவகச் சோதனைகள் -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-rose-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🎮</span> <span>பாட விளையாட்டுகள் & மாதிரித் தேர்வுகள்</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-lg border border-rose-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <li><a href="12th_cs_last5_neet_model_test%20(1).html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-rose-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">1. ஒரு மதிப்பெண் மாதிரித் தேர்வு (Model Test)</a></li>
+                    <li><a href="12%20cs%20game1.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-rose-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">2. 12 CS பாட விளையாட்டு (Game 1)</a></li>
+                    <li><a href="12th_cs_output_battle.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-rose-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">3. வெளியீடு கணிப்புப் போட்டி (Output Battle)</a></li>
+                    <li><a href="12CACS.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-rose-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">4. 12 CS & CA ஒருங்கிணைந்த பயிற்சி</a></li>
                 </ul>
             </div>
         </section>
 
         <!-- ============================================== -->
-        <!-- 2. 12-ஆம் வகுப்பு - கணினி பயன்பாடுகள் -->
+        <!-- 2. 12-ஆம் வகுப்பு - கணினி பயன்பாடுகள் (Class 12 CA) -->
         <!-- ============================================== -->
-        <section id="ca12" class="tab-content">
-            <div class="card">
-                <h2>🌐 வலை வடிவமைப்பு (PHP & MySQL)</h2>
-                <ul class="link-grid">
-                    <li><a href="12th_computer_applications_php_bilingual_learning_lab.html
-">1. PHP அடிப்படைகள்</a></li>
-                    <li><a href="ca12_mysql_queries.html">2. MySQL தரவுத்தள வினவல்கள்</a></li>
+        <section id="ca12" class="tab-content space-y-5">
+            
+            <!-- ஊடாடும் பாடங்கள் (V. வித்யா) -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-purple-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>📚</span> <span>ஊடாடும் பாடங்கள் (Interactive Lessons)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-purple-50 text-purple-700 px-2.5 py-1 rounded-lg border border-purple-200">
+                        ஆசிரியர்: V. வித்யா (GHSS, நிம்மியம்பட்டு)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li>
+                        <a href="12CA%201%20to%2018%20INTERACTIVE%20LESSONS%20(1).html" class="link-card flex items-center justify-between p-3.5 rounded-xl bg-purple-50/60 hover:bg-purple-600 text-slate-800 hover:text-white border border-purple-200 font-semibold text-sm">
+                            <span>1. பாடம் 1 முதல் 18 வரை அனைத்து ஊடாடும் பாடங்கள்</span>
+                            <span>↗</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
 
-            <div class="card">
-                <h2>🎨 பல்லூடகம் & கணினி வரைகலை</h2>
-                <ul class="link-grid">
-                    <li><a href="ca12_multimedia.html">1. மல்டிமீடியா கூறுகள்</a></li>
-                    <li><a href="ca12_pagemaker.html">2. PageMaker கருவிகள்</a></li>
+            <!-- கார்த்திகை தீபம் வினாடி வினாக்கள் (V. சித்ராதேவி) -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-amber-500">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🪔</span> <span>கார்த்திகை தீபம் வினாடி வினாக்கள் (ஒரு மதிப்பெண்)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-amber-50 text-amber-800 px-2.5 py-1 rounded-lg border border-amber-200">
+                        ஆசிரியர்: V. சித்ராதேவி (GHSS, கள்ளிக்குடி)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <li><a href="Karthigai%20Deepam_%20Lesson%2015_%20E-Commerce.html" class="link-card block p-3.5 rounded-xl bg-amber-50/70 hover:bg-amber-600 text-slate-800 hover:text-white border border-amber-200 font-semibold text-sm">1. 🪔 பாடம் 15: மின்-வணிகம் (E-Commerce)</a></li>
+                    <li><a href="Karthigai%20Deepam_%20Lesson%2016_%20Electronic%20Payment%20Systems.html" class="link-card block p-3.5 rounded-xl bg-amber-50/70 hover:bg-amber-600 text-slate-800 hover:text-white border border-amber-200 font-semibold text-sm">2. 🪔 பாடம் 16: மின்னணுப் பணம் செலுத்தும் முறைகள்</a></li>
+                    <li><a href="Karthigai%20Deepam_%20Lesson%2018_%20Electronic%20Data%20Interchange%20(EDI).html" class="link-card block p-3.5 rounded-xl bg-amber-50/70 hover:bg-amber-600 text-slate-800 hover:text-white border border-amber-200 font-semibold text-sm">3. 🪔 பாடம் 18: மின்னணுத் தரவுப் பரிமாற்றம் (EDI)</a></li>
                 </ul>
             </div>
 
-            <!-- புதிதாக சேர்க்கப்பட்ட மின் வணிகப் பாதுகாப்பு அட்டை -->
-            <div class="card">
-                <h2>🔒 மின் வணிகம் & பாதுகாப்பு (E-Commerce & Security)</h2>
-                <ul class="link-grid">
-                    <li><a href="12th_ca_chapter_17.html">1. மின் வணிகப் பாதுகாப்பு (E-Commerce Security)</a></li>
-                </ul>
-                 <div class="card">
-                <h2>🎮 பயிற்சிகள் & விளையாட்டு</h2>
-                <ul class="link-grid">
-                    <li><a href="/12 ca memery game.html">1. விளையாட்டு</a></li>
+            <!-- வலை வடிவமைப்பு -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🌐</span> <span>வலை வடிவமைப்பு (PHP & MySQL)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><a href="12th_computer_applications_php_bilingual_learning_lab.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-sky-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">1. PHP அடிப்படைகள் (Bilingual Lab)</a></li>
+                    <li><button type="button" onclick="showTopicInfo('ca_mysql')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>2. MySQL தரவுத்தள வினவல்கள்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
                 </ul>
             </div>
 
+            <!-- பல்லூடகம் & கணினி வரைகலை -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🎨</span> <span>பல்லூடகம் & கணினி வரைகலை</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><button type="button" onclick="showTopicInfo('ca_multimedia')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>1. மல்டிமீடியா கூறுகள்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                    <li><button type="button" onclick="showTopicInfo('ca_pagemaker')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>2. PageMaker கருவிகள்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                </ul>
             </div>
 
-            <div class="card">
-                <h2>🎮 பயிற்சிகள் & தேர்வுகள்</h2>
-                <ul class="link-grid">
-                    <li><a href="12th_ca_last5_neet_model_test.html">1. ஒரு மதிப்பெண் பயிற்சி வினாக்கள்</a></li>
-                    <li><a href="12 ca book back.html">2. ஒரு மதிப்பெண் கோட்டை தகர்ப்பு விளையாட்டு வினாக்கள்</a></li>
-               
+            <!-- மின் வணிகம் & பாதுகாப்பு -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-emerald-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🔒</span> <span>மின் வணிகம் & பாதுகாப்பு (E-Commerce & Security)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><a href="12th_ca_chapter_17.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">1. பாடம் 17: மின்-வணிகப் பாதுகாப்பு கருவி (Security Tool)</a></li>
+                    <li><button type="button" onclick="showTopicInfo('ca_ecommerce_types')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>2. மின்-வணிக வகைகள்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                </ul>
+            </div>
+
+            <!-- பல்லூடகம் & கணினி வரைகலை -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🎨</span> <span>பல்லூடகம் & கணினி வரைகலை</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><button type="button" onclick="showTopicInfo('cs11_numbers')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>1. எண் முறை மாற்றங்கள் (Number Conversion)</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                    <li><button type="button" onclick="showTopicInfo('cs11_gates')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>2. தருக்க வாயில்கள் (Logic Gates Simulator)</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>⚙️</span> <span>இயக்க அமைப்பு & நெறிமுறைகள்</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><button type="button" onclick="showTopicInfo('cs11_os')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>1. இயக்க அமைப்பு அடிப்படைகள் (OS)</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                    <li><button type="button" onclick="showTopicInfo('cs11_flowchart')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>2. பாய்வுப்படம் & நெறிமுறைகள்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                </ul>
+            </div>
+
+            <!-- மின் வணிகம் & பாதுகாப்பு -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-emerald-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🔒</span> <span>மின் வணிகம் & பாதுகாப்பு (E-Commerce & Security)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><a href="12th_ca_chapter_17.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">1. பாடம் 17: மின்-வணிகப் பாதுகாப்பு கருவி (Security Tool)</a></li>
+                    <li><span class="inactive-card flex items-center justify-between p-3.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-medium text-sm"><span>2. மின்-வணிக வகைகள்</span><span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">விரைவில்</span></span></li>
+                </ul>
+            </div>
+
+            <!-- பயிற்சி & வினாடி வினா -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-rose-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🎮</span> <span>பயிற்சி & வினாடி வினா</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-lg border border-rose-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <li><a href="12th_ca_last5_neet_model_test.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-rose-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">1. ஒரு மதிப்பெண் பயிற்சி வினாக்கள்</a></li>
+                    <li><a href="12%20ca%20book%20back.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-rose-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">2. ஒரு மதிப்பெண் கோட்டை தகர்ப்பு விளையாட்டு</a></li>
+                    <li><a href="12%20ca%20memery%20game.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-rose-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">3. 12 CA நினைவக விளையாட்டு</a></li>
                 </ul>
             </div>
         </section>
- 
+
         <!-- ============================================== -->
-        <!-- 3. 11-ஆம் வகுப்பு - கணினி அறிவியல் -->
+        <!-- 3. 11-ஆம் வகுப்பு - கணினி அறிவியல் (Class 11 CS) -->
         <!-- ============================================== -->
-        <section id="cs11" class="tab-content">
-            <div class="card">
-                <h2>🔢 எண்முறைகள் & தருக்க வாயில்கள் (Number Systems & Gates)</h2>
-                <ul class="link-grid">
-                    <li><a href="cs11_number_system.html">1. எண்முறை மாற்றங்கள்</a></li>
-                    <li><a href="cs11_logic_gates.html">2. தருக்க வாயில்கள் (Logic Gates)</a></li>
+        <section id="cs11" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🔢</span> <span>எண் முறைகள் & பூலியன் இயற்கணிதம்</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><span class="inactive-card flex items-center justify-between p-3.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-medium text-sm"><span>1. எண் முறை மாற்றங்கள் (Number Conversion)</span><span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">விரைவில்</span></span></li>
+                    <li><span class="inactive-card flex items-center justify-between p-3.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-medium text-sm"><span>2. தருக்க வாயில்கள் (Logic Gates Simulator)</span><span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">விரைவில்</span></span></li>
                 </ul>
             </div>
 
-            <div class="card">
-                <h2>💻 நிரலாக்க அடிப்படைகள் (C++)</h2>
-                <ul class="link-grid">
-                    <li><a href="11th_CS_CPP_learning_lab.html"> 1. C++ அடி்படை </a></li>
-                    <li><a href="cs11_flowchart.html">2. பாய்வுப்படம் (Flowchart) விளக்கம்</a></li>
-                    <li><a href="cs11_control_structures.html">3. கட்டுப்பாட்டு அமைப்புகள்</a></li>
-                    
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>⚙️</span> <span>இயக்க அமைப்பு & நெறிமுறைகள்</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><span class="inactive-card flex items-center justify-between p-3.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-medium text-sm"><span>1. இயக்க அமைப்பு அடிப்படைகள் (OS)</span><span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">விரைவில்</span></span></li>
+                    <li><span class="inactive-card flex items-center justify-between p-3.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-medium text-sm"><span>2. பாய்வுப்படம் & நெறிமுறைகள்</span><span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">விரைவில்</span></span></li>
                 </ul>
             </div>
 
-            <!-- புதிதாக சேர்க்கப்பட்ட இனக்குழு மற்றும் பொருள்கள் அட்டை -->
-            <div class="card">
-                <h2>🧱 இனக்குழு மற்றும் பொருள்கள் (Classes & Objects)</h2>
-                <ul class="link-grid">
-                    <li><a href="11th_CS_classes_and_objects_lab.html">1. இனக்குழு மற்றும் பொருள்கள் (Classes and Objects)</a></li>
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-emerald-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>💻</span> <span>C++ நிரலாக்கம் (C++ Programming)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><a href="11th_CS_CPP_learning_lab.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">1. C++ அடிப்படைகள் கற்றல் ஆய்வகம் (CPP Learning Lab)</a></li>
+                    <li><a href="11th_CS_classes_and_objects_lab.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">2. இனக்குழு மற்றும் பொருள்கள் ஆய்வகம்</a></li>
                 </ul>
             </div>
 
-            <div class="card">
-                <h2>🎮 செய்முறை & வினாடி வினா</h2>
-                <ul class="link-grid">
-                    <li><a href="cs11_quiz.html">1. பாட நினைவக விளையாட்டு</a></li>
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-rose-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🎮</span> <span>செய்முறை & வினாடி வினா</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-lg border border-rose-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><button type="button" onclick="showTopicInfo('cs11_memory')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>1. பாட நினைவக விளையாட்டு</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
                 </ul>
             </div>
         </section>
 
         <!-- ============================================== -->
-        <!-- 4. 11-ஆம் வகுப்பு - கணினி பயன்பாடுகள் -->
+        <!-- 4. 11-ஆம் வகுப்பு - கணினி பயன்பாடுகள் (Class 11 CA) -->
         <!-- ============================================== -->
-        <section id="ca11" class="tab-content">
-            <div class="card">
-                <h2>📑 சொல் செயலி & அட்டவணைச் செயலி</h2>
-                <ul class="link-grid">
-                    <li><a href="ca11_writer.html">1. OpenOffice Writer அடிப்படைகள்</a></li>
-                    <li><a href="ca11_calc.html">2. OpenOffice Calc சூத்திரங்கள்</a></li>
+        <section id="ca11" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>📑</span> <span>சொல் செயலி & அட்டவணைச் செயலி</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><button type="button" onclick="showTopicInfo('ca11_writer')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>1. OpenOffice Writer அடிப்படைகள்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                    <li><button type="button" onclick="showTopicInfo('ca11_calc')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>2. OpenOffice Calc சூத்திரங்கள்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
                 </ul>
             </div>
 
-            <div class="card">
-                <h2>🌐 HTML & CSS இணையப் பக்க உருவாக்கம்</h2>
-                <ul class="link-grid">
-                    <li><a href="ca11_html_tags.html">1. HTML முக்கிய குறிச்சொற்கள் (Tags)</a></li>
-                    <li><a href="ca11_css_basics.html">2. CSS வடிவமைப்பு முறைகள்</a></li>
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🌐</span> <span>HTML & CSS இணையப் பக்க உருவாக்கம்</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><button type="button" onclick="showTopicInfo('ca11_html')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>1. HTML முக்கிய குறிச்சொற்கள் (Tags)</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                    <li><button type="button" onclick="showTopicInfo('ca11_css')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>2. CSS வடிவமைப்பு முறைகள்</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 4. 11-ஆம் வகுப்பு - கணினி பயன்பாடுகள் (Class 11 CA) -->
+        <!-- ============================================== -->
+        <section id="ca11" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>📑</span> <span>சொல் செயலி & அட்டவணைச் செயலி</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><span class="inactive-card flex items-center justify-between p-3.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-medium text-sm"><span>1. OpenOffice Writer அடிப்படைகள்</span><span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">விரைவில்</span></span></li>
+                    <li><span class="inactive-card flex items-center justify-between p-3.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-medium text-sm"><span>2. OpenOffice Calc சூத்திரங்கள்</span><span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">விரைவில்</span></span></li>
                 </ul>
             </div>
 
-            <!-- புதிதாக சேர்க்கப்பட்ட ஜாவாஸ்கிரிப்ட் கட்டுப்பாட்டுக் கட்டமைப்புகள் அட்டை -->
-            <div class="card">
-                <h2>⚙️ ஜாவாஸ்கிரிப்ட் (JavaScript)</h2>
-                <ul class="link-grid">
-                    <li><a href="11th_computer_applications_javascript_learning_lab.html">1. ஜாவாஸ்கிரிப்ட் ஆய்வகம்</a></li>
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-sky-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🌐</span> <span>HTML & CSS இணையப் பக்க உருவாக்கம்</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><span class="inactive-card flex items-center justify-between p-3.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-medium text-sm"><span>1. HTML முக்கிய குறிச்சொற்கள் (Tags)</span><span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">விரைவில்</span></span></li>
+                    <li><span class="inactive-card flex items-center justify-between p-3.5 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-medium text-sm"><span>2. CSS வடிவமைப்பு முறைகள்</span><span class="text-[11px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">விரைவில்</span></span></li>
                 </ul>
             </div>
 
-            <div class="card">
-                <h2>🎮 பயிற்சிகள்</h2>
-                <ul class="link-grid">
-                    <li><a href="ca11_quiz.html">1. இணைய அடிப்படைகள் பயிற்சி</a></li>
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-emerald-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>⚙️</span> <span>ஜாவாஸ்கிரிப்ட் (JavaScript)</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><a href="11th_computer_applications_javascript_learning_lab.html" class="link-card block p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-600 text-slate-800 hover:text-white border border-slate-200 font-medium text-sm">1. ஜாவாஸ்கிரிப்ட் ஆய்வகம்</a></li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-l-4 border-l-rose-600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🎮</span> <span>பயிற்சிகள்</span>
+                    </h2>
+                    <span class="text-xs font-semibold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-lg border border-rose-200">
+                        உருவாக்கம்: அ. பாலகிருஷ்ணன் (அ.மே.நி.பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்)
+                    </span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <li><button type="button" onclick="showTopicInfo('ca11_internet')" class="info-card w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-amber-50/40 hover:bg-amber-500 text-slate-800 hover:text-white border border-amber-200/80 font-medium text-sm transition-colors"><span>1. இணைய அடிப்படைகள் பயிற்சி</span><span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">குறிப்புகள் 📖</span></button></li>
                 </ul>
             </div>
         </section>
 
     </main>
 
+    <!-- பாட விவரங்கள் காட்டும் பாப்-அப் சாளரம் (Topic Details Modal) -->
+    <div id="topicModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="closeTopicModal(event)">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 transform transition-all" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+                <div>
+                    <span id="modalBadge" class="inline-block text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-1.5">
+                        பாடச் சுருக்கம்
+                    </span>
+                    <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">
+                        தலைப்பு
+                    </h3>
+                </div>
+                <button type="button" onclick="closeTopicModal()" class="text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl p-2 transition-colors" aria-label="மூடு">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            
+            <div id="modalBody" class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                <!-- விவரங்கள் இங்கே நிரப்பப்படும் -->
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <span class="text-xs text-slate-500 font-medium">💡 ஊடாடும் ஆய்வகம் விரைவில் இணைக்கப்படும்</span>
+                <button type="button" onclick="closeTopicModal()" class="bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors">
+                    சரி, மூடு
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- உருவாக்கியவர்களுக்கு நன்றி தெரிவிக்கும் அடிக்குறிப்பு (Credits & Footer) -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 py-8">
+            <div class="text-center mb-6">
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-400 mb-1">
+                    🌟 படைப்பாளர்களுக்கு மனமார்ந்த நன்றிகள் (Credits & Acknowledgements)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    மாணவர்களின் கற்றல் திறனை மேம்படுத்த இந்த இணையவழிப் பயிற்சிகளை உருவாக்கி வழங்கிய ஆசிரியர்கள் மற்றும் கல்வித்துறைக்கு நன்றி
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+                <!-- பங்களிப்பாளர் 1: அ. பாலகிருஷ்ணன் -->
+                <div class="bg-slate-800/80 border border-sky-700/60 rounded-xl p-4 text-center">
+                    <div class="font-bold text-white text-sm sm:text-base mb-1">அ. பாலகிருஷ்ணன்</div>
+                    <p class="text-sky-300 font-medium mb-1">அரசு மேல்நிலைப்பள்ளி, தேவனாங்குறிச்சி, நாமக்கல் மாவட்டம்</p>
+                    <p class="text-slate-400">கணினி அறிவியல் & கணினி பயன்பாடுகள் செயல்முறை ஆய்வகங்கள், காட்சிப்படுத்தல்கள் மற்றும் பாட விளையாட்டுகள்</p>
+                </div>
+
+                <!-- பங்களிப்பாளர் 2 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 text-center">
+                    <div class="font-bold text-white text-sm sm:text-base mb-1">நாமக்கல் மாவட்டப் பள்ளிக்கல்வித் துறை</div>
+                    <p class="text-slate-400 mt-1">12-ஆம் வகுப்பு 100% தேர்ச்சி இணையவழி ஒரு மதிப்பெண் தேர்வு மையம் (TM & EM)</p>
+                </div>
+
+                <!-- பங்களிப்பாளர் 3 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 text-center">
+                    <div class="font-bold text-white text-sm sm:text-base mb-1">V. CHITHRADEVI</div>
+                    <p class="text-amber-300/90 font-medium mb-1">GHSS, KALLIKUDI, MADURAI DIST</p>
+                    <p class="text-slate-400">கார்த்திகை தீபம் இருமொழி வினாடி வினாக்கள் (12 CS & CA)</p>
+                </div>
+
+                <!-- பங்களிப்பாளர் 4 -->
+                <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 text-center">
+                    <div class="font-bold text-white text-sm sm:text-base mb-1">Vidhya. V</div>
+                    <p class="text-purple-300 font-medium mb-1">PG COMP INS (Grade I), GHSS, Nimmiyampattu</p>
+                    <p class="text-slate-400">12-ஆம் வகுப்பு கணினி அறிவியல் அனைத்துப் பாடங்களின் புத்தக வினா-விடைகள்</p>
+                </div>
+            </div>
+
+            <!-- படைப்புகள் & ஆலோசனைகள் அழைப்புப் பகுதி -->
+            <div class="mt-6 bg-gradient-to-r from-sky-950/90 via-blue-900/70 to-sky-950/90 border border-sky-700/60 rounded-2xl p-5 text-center shadow-inner">
+                <p class="text-sm sm:text-base text-sky-100 font-medium leading-relaxed mb-2">
+                    💡 இத்தொகுப்பிற்கு ஊடாடும் வசதியுடன் கூடிய (Interactive) அனைத்துப் படைப்புகளும், ஆலோசனைகளும் அன்புடன் வரவேற்கப்படுகின்றன!
+                </p>
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-slate-900/80 border border-sky-600/50 px-4 py-2 rounded-xl text-xs sm:text-sm">
+                    <span class="font-bold text-amber-400">அன்புடன், அ. பாலகிருஷ்ணன்</span>
+                    <span class="text-slate-500 hidden sm:inline">•</span>
+                    <a href="tel:9442702449" target="_self" class="inline-flex items-center gap-1.5 font-extrabold text-white hover:text-amber-300 transition-colors">
+                        <span>📞</span>
+                        <span>9442702449</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-500 mt-6 pt-4 border-t border-slate-800">
+                TN CS & CA School Learning Portal • மாணவர்கள் அனைவரும் தேர்வில் முழு மதிப்பெண்கள் பெற வாழ்த்துகள்!
+            </div>
+        </div>
+    </footer>
+
     <script>
         function switchTab(evt, tabId) {
+            const targetSection = document.getElementById(tabId);
+            if (!targetSection) return;
+
             const tabContents = document.querySelectorAll('.tab-content');
             tabContents.forEach(content => content.classList.remove('active'));
 
             const tabButtons = document.querySelectorAll('.tab-btn');
-            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active', 'bg-sky-600', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
 
-            document.getElementById(tabId).classList.add('active');
-            evt.currentTarget.classList.add('active');
+            targetSection.classList.add('active');
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                evt.currentTarget.classList.add('active', 'bg-sky-600', 'text-white', 'shadow-sm');
+            }
+        }
+
+        const topicDetailsData = {
+            py_strings: {
+                badge: "12 CS • பாடம் 8: சரங்கள் மற்றும் சரங்களைக் கையாளுதல்",
+                title: "சரங்கள் கையாளுதல் (String Manipulation)",
+                desc: "பைத்தானில் ஒரு மேற்கோள் (' '), இரட்டை மேற்கோள் (\" \") அல்லது மூன்று மேற்கோள்களுக்குள் (''' ''') அடைக்கப்பட்ட எழுத்துகளின் தொகுப்பு சரம் (String) எனப்படும். சரங்கள் மாற்ற முடியாதவை (Immutable).",
+                points: [
+                    "சரத்தைப் பிரித்தல் (Slicing): str[start:end:step] மூலம் துணைச் சரங்களைப் பெறலாம்.",
+                    "முக்கிய செயற்கூறுகள்: len(), upper(), lower(), capitalize(), title(), count(), find(), replace().",
+                    "சர செயற்குறிகள்: இணைப்பு (+), பலமுறை செய்தல் (*), உறுப்பினர் (in, not in)."
+                ],
+                code: "s = 'TAMILNADU'\nprint(s[0:5])   # வெளியீடு: TAMIL\nprint(s[::-1])  # வெளியீடு: UDANLIMAT"
+            },
+            py_collections: {
+                badge: "12 CS • பாடம் 9: List, Tuples, Set & Dictionary",
+                title: "பைத்தான் தரவுத் தொகுப்புகள் (Collections)",
+                desc: "பல்வேறு தரவு வகைகளை ஒரே மாறியில் சேமிக்கப் பயன்படும் நான்கு முக்கியத் தொகுப்புத் தரவு வகைகள் இவை.",
+                points: [
+                    "List [ ]: வரிசைப்படுத்தப்பட்ட மற்றும் மாற்றக்கூடிய (Mutable) தொகுப்பு. நகல்களை அனுமதிக்கும்.",
+                    "Tuple ( ): வரிசைப்படுத்தப்பட்ட ஆனால் மாற்ற முடியாத (Immutable) தொகுப்பு. List-ஐ விட வேகமானது.",
+                    "Set { }: வரிசைப்படுத்தப்படாத மற்றும் நகல்களை அனுமதிக்காத தனித்தன்மை வாய்ந்த தொகுப்பு.",
+                    "Dictionary {key: value}: திறவுகோல்-மதிப்பு (Key-Value) இணைகளாகத் தரவைச் சேமிக்கும் அமைப்பு."
+                ],
+                code: "marks = [95, 98, 100]\nstudent = {'name': 'Arun', 'dept': 'CS'}"
+            },
+            py_oop: {
+                badge: "12 CS • பாடம் 10: பைத்தான் இனக்குழுக்கள் மற்றும் பொருள்கள்",
+                title: "இனக்குழு மற்றும் பொருள்கள் (Classes & Objects)",
+                desc: "பொருள் நோக்கு நிரலாக்கத்தின் (OOP) அடிப்படைக் கட்டுமான அலகுகள் இனக்குழு (Class) மற்றும் பொருள் (Object) ஆகும்.",
+                points: [
+                    "Class: தரவு உறுப்பினர்கள் மற்றும் செயற்கூறுகளை உள்ளடக்கிய ஒரு வரைபடம் (Blueprint).",
+                    "__init__() ஆக்கி (Constructor): பொருள் உருவாக்கப்படும்போது தானாகவே இயக்கப்படும் சிறப்புச் செயற்கூறு.",
+                    "__del__() அழிப்பி (Destructor): பொருளின் ஆயுட்காலம் முடிவடையும் போது நினைவகத்தை விடுவிக்கும்.",
+                    "self அளபுரு: தற்போதைய பொருளைக் குறிக்கப் பயன்படுகிறது."
+                ],
+                code: "class Student:\n    def __init__(self, name):\n        self.name = name"
+            },
+            py_sql: {
+                badge: "12 CS • பாடம் 15: SQL மூலம் தரவுகளைக் கையாளுதல்",
+                title: "SQLite & SQL தரவுத்தள இணைப்பு",
+                desc: "பைத்தான் நிரலிலிருந்து SQLite தரவுத்தளத்தை அணுகி அட்டவணைகளை உருவாக்கவும் தரவுகளைச் சேமிக்கவும் sqlite3 தொகுதி பயன்படுகிறது.",
+                points: [
+                    "sqlite3.connect('db.db'): தரவுத்தளத்துடன் இணைப்பை ஏற்படுத்தும்.",
+                    "cursor(): SQL கட்டளைகளை இயக்கத் தேவையான சுட்டியை (Cursor) உருவாக்கும்.",
+                    "execute(): CREATE, INSERT, SELECT, UPDATE, DELETE கட்டளைகளை இயக்கும்.",
+                    "commit(): தரவுத்தளத்தில் செய்யப்பட்ட மாற்றங்களை நிரந்தரமாகச் சேமிக்கும்."
+                ],
+                code: "import sqlite3\ncon = sqlite3.connect('school.db')\ncur = con.cursor()"
+            },
+            ca_mysql: {
+                badge: "12 CA • பாடம் 3 & 9: MySQL தரவுத்தளம்",
+                title: "MySQL தரவுத்தள வினவல்கள் (SQL Queries)",
+                desc: "தொடர்புடைய தரவுத்தள மேலாண்மை அமைப்பில் (RDBMS) தரவுகளை நிர்வகிக்கப் பயன்படும் முக்கிய SQL கட்டளைகள்.",
+                points: [
+                    "DDL கட்டளைகள்: CREATE, ALTER, DROP, TRUNCATE (அட்டவணை வடிவமைப்பு).",
+                    "DML கட்டளைகள்: INSERT, UPDATE, DELETE (தரவுகளைக் கையாளுதல்).",
+                    "DQL கட்டளை: SELECT ... FROM ... WHERE ... ORDER BY (தரவுகளைத் தேடுதல்).",
+                    "PHP-MySQL இணைப்பு: mysqli_connect(), mysqli_query(), mysqli_fetch_assoc()."
+                ],
+                code: "SELECT name, marks FROM students WHERE marks >= 90 ORDER BY marks DESC;"
+            },
+            ca_multimedia: {
+                badge: "12 CA • பாடம் 1: பல்லூடகம் மற்றும் கணிப்பொறி பதிப்பகம்",
+                title: "மல்டிமீடியா கூறுகள் (Multimedia Components)",
+                desc: "உரை, நிழற்படம், ஒலி, ஒளிக்காட்சி மற்றும் அசைவூட்டல் ஆகியவற்றை ஒருங்கிணைத்துத் தகவல்களை வழங்குவதே பல்லூடகம் (Multimedia) ஆகும்.",
+                points: [
+                    "உரை (Text): நிலையான உரை (Static Text) மற்றும் மீஉரை (Hypertext).",
+                    "நிழற்படம் (Images): பிட்மேப்/ராஸ்டர் படங்கள் (JPEG, PNG) மற்றும் வெக்டர் படங்கள் (SVG).",
+                    "ஒலி (Audio): MIDI, MP3, WAV வடிவங்கள்.",
+                    "ஒளிக்காட்சி (Video): MP4, AVI, MPEG வடிவங்கள் மற்றும் அசைவூட்டல் (2D & 3D Animation)."
+                ],
+                code: ""
+            },
+            ca_pagemaker: {
+                badge: "12 CA • பாடம் 2: அடோப் பேஜ்மேக்கர் (Adobe PageMaker)",
+                title: "PageMaker கருவிகள் மற்றும் குறுக்குவழிகள்",
+                desc: "செய்தித்தாள்கள், புத்தகங்கள் மற்றும் அழைப்பிதழ்களை வடிவமைக்கப் பயன்படும் கணிப்பொறி பதிப்பக (DTP) மென்பொருள்.",
+                points: [
+                    "Pointer Tool: உரைத் தொகுதிகள் மற்றும் வரைபடங்களைத் தேர்ந்தெடுக்கவும் நகர்த்தவும்.",
+                    "Text Tool (T): உரையைத் தட்டச்சு செய்யவும் திருத்தவும்.",
+                    "Cropping Tool: இறக்குமதி செய்யப்பட்ட படத்தின் தேவையற்ற பகுதிகளை வெட்ட.",
+                    "முக்கிய குறுக்குவழிகள்: Ctrl+N (புதிய ஆவணம்), Ctrl+D (Place), Ctrl+E (Story Editor)."
+                ],
+                code: ""
+            },
+            ca_ecommerce_types: {
+                badge: "12 CA • பாடம் 15: மின்-வணிகம் (E-Commerce)",
+                title: "மின்-வணிகத்தின் வகைகள் (Types of E-Commerce)",
+                desc: "இணையம் வழியாகப் பொருள்கள் மற்றும் சேவைகளை வாங்குவதும் விற்பதும் மின்-வணிகம் எனப்படும்.",
+                points: [
+                    "B2B (Business to Business): நிறுவனங்களுக்கு இடையேயான வணிகம் (எ.கா: IndiaMART).",
+                    "B2C (Business to Consumer): நிறுவனத்திற்கும் நுகர்வோருக்கும் இடையேயான வணிகம் (எ.கா: Amazon, Flipkart).",
+                    "C2C (Consumer to Consumer): நுகர்வோர்களுக்கு இடையேயான வணிகம் (எ.கா: OLX, eBay).",
+                    "G2C (Government to Citizen): அரசு சேவைகளை இணையம் மூலம் மக்களுக்கு வழங்குதல்."
+                ],
+                code: ""
+            },
+            cs11_numbers: {
+                badge: "11 CS • பாடம் 2: எண் முறைகள்",
+                title: "எண் முறை மாற்றங்கள் (Number System Conversions)",
+                desc: "கணிப்பொறியில் தரவுகள் இருநிலை எண்களாக (0 மற்றும் 1) சேமிக்கப்படுகின்றன. நான்கு முக்கிய எண் முறைகள் உள்ளன.",
+                points: [
+                    "இருநிலை எண் முறை (Binary): அடிமானம் 2 (0, 1).",
+                    "எண்ணிலை எண் முறை (Octal): அடிமானம் 8 (0 முதல் 7 வரை).",
+                    "பதின்ம எண் முறை (Decimal): அடிமானம் 10 (0 முதல் 9 வரை).",
+                    "பதினாறு நிலை எண் முறை (Hexadecimal): அடிமானம் 16 (0-9 மற்றும் A-F)."
+                ],
+                code: "(25)₁₀ = (11001)₂ = (31)₈ = (19)₁₆"
+            },
+            cs11_gates: {
+                badge: "11 CS • பாடம் 2 (பகுதி II): பூலியன் இயற்கணிதம்",
+                title: "அடிப்படை மற்றும் தருவிக்கப்பட்ட தருக்க வாயில்கள்",
+                desc: "ஒன்று அல்லது அதற்கு மேற்பட்ட உள்ளீடுகளைப் பெற்று ஒரே ஒரு தருக்க வெளியீட்டைத் தரும் மின்னணுச் சுற்று தருக்க வாயில் (Logic Gate) எனப்படும்.",
+                points: [
+                    "அடிப்படை வாயில்கள்: AND (பெருக்கல்), OR (கூட்டல்), NOT (நிரப்பி).",
+                    "பொதுமை வாயில்கள் (Universal Gates): NAND மற்றும் NOR.",
+                    "சிறப்பு வாயில்கள்: XOR (Exclusive OR) மற்றும் XNOR.",
+                    "டி-மார்கன் விதிகள்: (A+B)' = A'.B' மற்றும் (A.B)' = A'+B'."
+                ],
+                code: ""
+            },
+            cs11_os: {
+                badge: "11 CS • பாடம் 4: இயக்க அமைப்பின் கோட்பாட்டு கருத்துகள்",
+                title: "இயக்க அமைப்பு அடிப்படைகள் (Operating System)",
+                desc: "பயனருக்கும் கணிப்பொறி வன்பொருளுக்கும் இடையே இடைமுகமாகச் செயல்படும் அமைப்பு மென்பொருள் இயக்க அமைப்பு (OS) ஆகும்.",
+                points: [
+                    "முக்கிய செயல்பாடுகள்: நினைவக மேலாண்மை, செயலாக்க மேலாண்மை, கோப்பு மேலாண்மை மற்றும் பாதுகாப்பு மேலாண்மை.",
+                    "பயனர் இடைமுகம் (UI): கட்டளை வரி இடைமுகம் (CLI) மற்றும் வரைகலை பயனர் இடைமுகம் (GUI).",
+                    "எடுத்துக்காட்டுகள்: Windows, Linux (Ubuntu), macOS, Android, iOS."
+                ],
+                code: ""
+            },
+            cs11_flowchart: {
+                badge: "11 CS • பாடம் 6 & 7: விவரக்குறிப்பு மற்றும் அருவமாக்கம்",
+                title: "நெறிமுறைகள் & பாய்வுப்படம் (Algorithms & Flowcharts)",
+                desc: "ஒரு சிக்கலுக்குத் தீர்வு காண்பதற்கான படிப்படியான வழிமுறை நெறிமுறை (Algorithm) எனப்படும். அதன் வரைபட வடிவம் பாய்வுப்படம் (Flowchart) ஆகும்.",
+                points: [
+                    "தொடக்கம் / முடிவு (Start / Stop): நீள்வட்ட வடிவம் (Oval).",
+                    "உள்ளீடு / வெளியீடு (Input / Output): இணைகரம் (Parallelogram).",
+                    "செயலாக்கம் (Processing): செவ்வகம் (Rectangle).",
+                    "முடிவெடுத்தல் (Decision): சாய்சதுரம் (Diamond - ஆம்/இல்லை)."
+                ],
+                code: ""
+            },
+            cs11_memory: {
+                badge: "11 CS • நினைவகப் பயிற்சி",
+                title: "11-ஆம் வகுப்பு முக்கிய கலைச்சொற்கள் & நினைவகக் குறிப்புகள்",
+                desc: "தேர்வில் அடிக்கடி கேட்கப்படும் முக்கிய விரிவாக்கங்கள் மற்றும் அடிப்படைக் கருத்துகள்:",
+                points: [
+                    "CPU: Central Processing Unit (ALU + CU + Registers).",
+                    "BIOS: Basic Input Output System (ROM-ல் சேமிக்கப்பட்டிருக்கும்).",
+                    "C++ ஆக்கியவர்: பஜார்ன் ஸ்ட்ரௌஸ்ட்ரப் (Bjarne Stroustrup).",
+                    "தரவு வகைகள் (C++): int (4 bytes), char (1 byte), float (4 bytes), double (8 bytes)."
+                ],
+                code: ""
+            },
+            ca11_writer: {
+                badge: "11 CA • பாடம் 6: சொல் செயலி (OpenOffice Writer)",
+                title: "OpenOffice Writer அடிப்படைகள் & குறுக்குவழிகள்",
+                desc: "ஆவணங்களை உருவாக்கவும், வடிவமைக்கவும் மற்றும் அச்சிடவும் பயன்படும் கட்டற்ற சொல் செயலி மென்பொருள்.",
+                points: [
+                    "கோப்பு நீட்டிப்பு (File Extension): .odt (OpenDocument Text).",
+                    "உரை வடிவமைப்பு: Bold (Ctrl+B), Italic (Ctrl+I), Underline (Ctrl+U).",
+                    "கண்டுபிடித்து மாற்றுதல் (Find & Replace): Ctrl+F / Ctrl+H.",
+                    "அட்டவணை சேர்த்தல்: Ctrl+F12."
+                ],
+                code: ""
+            },
+            ca11_calc: {
+                badge: "11 CA • பாடம் 7: அட்டவணைச் செயலி (OpenOffice Calc)",
+                title: "OpenOffice Calc சூத்திரங்கள் மற்றும் செயற்கூறுகள்",
+                desc: "எண் சார்ந்த தரவுகளைக் கணக்கிடவும், பகுப்பாய்வு செய்யவும் மற்றும் விளக்கப்படங்களாக மாற்றவும் பயன்படும் மென்பொருள்.",
+                points: [
+                    "கோப்பு நீட்டிப்பு: .ods (OpenDocument Spreadsheet).",
+                    "எல்லாச் சூத்திரங்களும் சமக்குறியுடன் (=) தொடங்க வேண்டும்.",
+                    "முக்கிய செயற்கூறுகள்: =SUM(A1:A5), =AVERAGE(B1:B5), =MAX(), =MIN(), =COUNT().",
+                    "நுண்ணறை முகவரி: சார்பு முகவரி (A1) மற்றும் தனித்த முகவரி ($A$1)."
+                ],
+                code: "=IF(C2>=35; \"Pass\"; \"Fail\")"
+            },
+            ca11_html: {
+                badge: "11 CA • பாடம் 10 முதல் 13 வரை: HTML",
+                title: "HTML முக்கிய குறிச்சொற்கள் (Tags)",
+                desc: "இணையப் பக்கங்களை உருவாக்கப் பயன்படும் மீஉரை குறியீட்டு மொழி (HyperText Markup Language) ஆகும்.",
+                points: [
+                    "அடிப்படை அமைப்பு: <html>, <head>, <title>, <body>.",
+                    "தலைப்பு ஒட்டுகள்: <h1> முதல் <h6> வரை (<h1> மிகப்பெரியது).",
+                    "பட்டியல் ஒட்டுகள்: வரிசைப்படுத்தப்பட்ட பட்டியல் (<ol>) மற்றும் வரிசைப்படுத்தப்படாத பட்டியல் (<ul>).",
+                    "இணைப்பு & படம்: <a href='...'> மற்றும் <img src='...'>, அட்டவணை: <table>, <tr>, <td>."
+                ],
+                code: "<h1>வணக்கம் தமிழ்நாடு</h1>\n<a href='https://tnschools.gov.in'>பள்ளிக்கல்வி</a>"
+            },
+            ca11_css: {
+                badge: "11 CA • பாடம் 14: CSS (Cascading Style Sheets)",
+                title: "CSS வடிவமைப்பு முறைகள்",
+                desc: "HTML உறுப்புகளை வண்ணம், எழுத்துரு மற்றும் அமைப்புடன் அழகுபடுத்த CSS பயன்படுகிறது.",
+                points: [
+                    "Inline CSS: HTML ஒட்டுக்கு உள்ளேயே style பண்புக்கூறு மூலம் எழுதுவது.",
+                    "Internal CSS: <head> பகுதிக்குள் <style> ஒட்டு மூலம் எழுதுவது.",
+                    "External CSS: தனி .css கோப்பாக உருவாக்கி <link> ஒட்டு மூலம் இணைப்பது.",
+                    "தொடரியல் (Syntax): selector { property: value; }"
+                ],
+                code: "body {\n  background-color: #f0f9ff;\n  color: #1e3a8a;\n}"
+            },
+            ca11_internet: {
+                badge: "11 CA • பாடம் 9 & 17: இணையம் & இணைய நன்னெறிகள்",
+                title: "இணைய அடிப்படைகள் & சைபர் பாதுகாப்பு",
+                desc: "இணையச் சேவைகள், உலாவிகள் மற்றும் இணையப் பாதுகாப்பு வழிமுறைகள் பற்றிய சுருக்கம்.",
+                points: [
+                    "இணைய நெறிமுறைகள்: HTTP, HTTPS (பாதுகாப்பானது), FTP, SMTP, POP3.",
+                    "URL: Uniform Resource Locator (இணைய முகவரி).",
+                    "சைபர் பாதுகாப்பு: வலுவான கடவுச்சொல், ஃபிஷிங் (Phishing) தவிர்த்தல், நச்சுநிரல் தடுப்பு (Antivirus)."
+                ],
+                code: ""
+            }
+        };
+
+        function showTopicInfo(topicKey) {
+            const data = topicDetailsData[topicKey];
+            if (!data) return;
+
+            document.getElementById('modalBadge').textContent = data.badge;
+            document.getElementById('modalTitle').textContent = data.title;
+
+            let pointsHtml = '<ul class="space-y-2 mt-3">';
+            data.points.forEach(pt => {
+                pointsHtml += `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold mt-0.5">✔</span><span>${pt}</span></li>`;
+            });
+            pointsHtml += '</ul>';
+
+            let codeHtml = '';
+            if (data.code) {
+                codeHtml = `<pre class="mt-4 bg-slate-900 text-emerald-300 p-3.5 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed">${data.code}</pre>`;
+            }
+
+            document.getElementById('modalBody').innerHTML = `
+                <p class="text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/80">${data.desc}</p>
+                ${pointsHtml}
+                ${codeHtml}
+            `;
+
+            const modal = document.getElementById('topicModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTopicModal(event) {
+            if (event && event.target !== document.getElementById('topicModal')) return;
+            const modal = document.getElementById('topicModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
     </script>
 
