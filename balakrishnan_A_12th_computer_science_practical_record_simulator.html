@@ -1,19 +1,19 @@
+
 <!DOCTYPE html>
-<html lang="ta">
-<head>
+<html lang="ta"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>12th Computer Science Practical Record & Simulator</title>
+    <title>12th Computer Science Practical Record &amp; Simulator</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- CodeMirror for Professional Python Syntax Highlighting & Line Numbers -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js" crossorigin="anonymous"></script>
     <!-- Real CPython 3.11 WebAssembly Compiler (Pyodide - Full native Python, csv, sqlite3, matplotlib) -->
-    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Tamil:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -219,7 +219,7 @@
             }
         }
     </style>
-</head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.inset-0{inset:0px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.mb-1{margin-bottom:0.25rem}.ml-1{margin-left:0.25rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-4{height:1rem}.h-3{height:0.75rem}.h-36{height:9rem}.min-h-screen{min-height:100vh}.min-h-\[330px\]{min-height:330px}.w-2{width:0.5rem}.w-24{width:6rem}.w-4{width:1rem}.w-full{width:100%}.w-3{width:0.75rem}.w-36{width:9rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-rotate-90{--tw-rotate:-90deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-300 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(203 213 225 / var(--tw-divide-opacity, 1))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.whitespace-pre-line{white-space:pre-line}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.bg-\[\#E7E9EB\]{--tw-bg-opacity:1;background-color:rgb(231 233 235 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/80{background-color:rgb(238 242 255 / 0.8)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-indigo-50{--tw-gradient-from:#eef2ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(238 242 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-slate-50{--tw-gradient-to:rgb(248 250 252 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f8fafc var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-indigo-50{--tw-gradient-to:#eef2ff var(--tw-gradient-to-position)}.fill-none{fill:none}.stroke-current{stroke:currentColor}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-1{padding-bottom:0.25rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11px\]{font-size:11px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.tracking-wide{letter-spacing:0.025em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:0.4}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:w-80{width:20rem}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-start{justify-content:flex-start}.sm\:gap-3{gap:0.75rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:text-left{text-align:left}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:inline{display:inline}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:justify-center{justify-content:center}.lg\:divide-x > :not([hidden]) ~ :not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px * var(--tw-divide-x-reverse));border-left-width:calc(1px * calc(1 - var(--tw-divide-x-reverse)))}.lg\:divide-y-0 > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(0px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(0px * var(--tw-divide-y-reverse))}}</style></head>
 <body class="min-h-screen flex flex-col">
 
     <!-- SCREEN UI -->
@@ -246,16 +246,12 @@
                         <h1 id="main-heading" class="font-bold text-slate-800 text-sm sm:text-base">கணினி அறிவியல் செய்முறைப் பயிற்சிகள்</h1>
                     </div>
                     <!-- Bilingual Toggle Button (Tamil / English) -->
-                    <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold rounded-lg transition cursor-pointer">
-                        🌐 English
-                    </button>
+                    <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold rounded-lg transition cursor-pointer">🌐 English</button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                     <label id="select-label" for="program-select" class="text-xs font-semibold text-slate-500 hidden md:inline">பயிற்சி தேர்வு:</label>
-                    <select id="program-select" onchange="selectProgram(this.value)" class="flex-1 sm:w-80 bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
-                        <!-- Options populated by JS -->
-                    </select>
+                    <select id="program-select" onchange="selectProgram(this.value)" oninput="selectProgram(this.value)" class="flex-1 sm:w-80 bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"><option value="0">1. தொடர் பெருக்கம் &amp; தொடரின் கூடுதல் (1a &amp; 1b)</option><option value="1">2. ஒற்றை/இரட்டை எண் &amp; சரத்தைத் தலைகீழாக்குதல் (2a &amp; 2b)</option><option value="2">3. மதிப்புகளை உருவாக்கி ஒற்றைப்படை எண்களை நீக்குதல்</option><option value="3">4. பகா எண்கள் &amp; தொகுப்பு (Set) செயல்பாடுகள்</option><option value="4">5. இனக்குழு (Class) மூலம் சரத்தின் கூறுகளைக் காட்டுதல்</option><option value="5">6. MySQL - Employee அட்டவணை</option><option value="6">7. MySQL - Student அட்டவணை</option><option value="7">8. Python உடன் CSV கோப்பு (வீரர்கள் விவரம்)</option><option value="8">9. Python உடன் SQL (வயது இறங்குவரிசை)</option><option value="9">10. Python வரைகலை - வட்ட விளக்கப்படம் (Pie Chart)</option></select>
                     <input type="text" id="date-input" value="10/12/2026" title="Date for Record" class="w-24 bg-slate-50 border border-slate-300 text-slate-700 text-xs font-medium rounded-lg px-2.5 py-2 text-center focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
             </div>
@@ -264,10 +260,10 @@
         <!-- Question Display Box (Top) -->
         <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3.5 sm:p-4 shadow-sm">
             <div class="flex items-center gap-2 mb-1">
-                <span id="ex-badge" class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">EX. NO: 1</span>
-                <span id="prog-title-badge" class="text-xs font-bold text-slate-700 uppercase tracking-wide"></span>
+                <span id="ex-badge" class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">EX. NO: 6</span>
+                <span id="prog-title-badge" class="text-xs font-bold text-slate-700 uppercase tracking-wide">MYSQL - EMPLOYEE TABLE</span>
             </div>
-            <p id="question-text" class="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed font-medium"></p>
+            <p id="question-text" class="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed font-medium">6. Empno, Empname, Desig, Dept, Age மற்றும் Place ஆகிய புலங்களுடன் Employee அட்டவணையை உருவாக்கவும். ஐந்து பதிவுகளை உள்ளிடவும். மேலும் இரண்டு பதிவுகளைச் சேர்க்கவும். பணியில் சேர்ந்த தேதி (doj) என்ற புலத்தைச் சேர்த்து, Null மதிப்பைச் சரிபார்த்து, 01/01/2018-க்குப் பிறகு சேர்ந்த பணியாளர்களைப் பட்டியலிடவும்.</p>
         </div>
 
         <!-- Main Workspace: W3Schools Tryit Style Split Editor & Live Result -->
@@ -276,19 +272,15 @@
             <div class="bg-[#E7E9EB] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-300">
                 <div class="flex items-center gap-2">
                     <button onclick="runCode()" class="w3-green-btn flex items-center justify-center gap-1.5 px-5 py-2 active:scale-95 font-bold text-xs sm:text-sm rounded-md shadow-sm transition cursor-pointer">
-                        <span id="run-btn-text">Run ❯</span>
+                        <span id="run-btn-text">Run ❯ (இயக்கு)</span>
                     </button>
-                    <button id="reset-btn" onclick="resetCurrentCode()" class="text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 px-3 py-2 rounded-md transition cursor-pointer">
-                        மீட்டமை (Reset)
-                    </button>
+                    <button id="reset-btn" onclick="resetCurrentCode()" class="text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 px-3 py-2 rounded-md transition cursor-pointer">மீட்டமை (Reset)</button>
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <span id="engine-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-600">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Native Compiler Ready
-                    </span>
+                    <span id="engine-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-600"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> CPython 3.11 + SQL Ready</span>
                     <button onclick="openPrintPreview()" class="flex items-center justify-center gap-1.5 px-4 py-2 bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-md shadow-sm transition cursor-pointer">
-                        <svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+                        <svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"></path></svg>
                         <span id="print-btn-text">அச்சிடு (Print Record)</span>
                     </button>
                 </div>
@@ -300,10 +292,10 @@
                 <div class="flex flex-col min-h-[330px] bg-white">
                     <div class="bg-slate-50 px-3 py-1.5 flex items-center justify-between border-b border-slate-200">
                         <span id="code-header-label" class="text-xs font-bold text-slate-600">Source Code (நிரல்)</span>
-                        <span id="mode-pill" class="text-[11px] font-mono font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Python 3.11</span>
+                        <span id="mode-pill" class="text-[11px] font-mono font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">MySQL / SQL</span>
                     </div>
                     <div id="editor-wrapper" class="flex-1 flex flex-col overflow-hidden">
-                        <textarea id="code-editor"></textarea>
+                        <textarea id="code-editor" style="display: none;"></textarea><div class="CodeMirror cm-s-default CodeMirror-wrap CodeMirror-focused" translate="no" style="clip-path: inset(0px);"><div class="CodeMirror-vscrollbar" tabindex="-1" cm-not-content="true" style="bottom: 0px;"><div style="min-width: 1px; height: 0px;"></div></div><div class="CodeMirror-hscrollbar" tabindex="-1" cm-not-content="true"><div style="height: 100%; min-height: 1px; width: 0px;"></div></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 30px; margin-bottom: -15px; border-right-width: 35px; min-height: 299px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre class="CodeMirror-line-like"><span>xxxxxxxxxx</span></pre><div class="CodeMirror-linenumber CodeMirror-gutter-elt"><div>8</div></div><div class="CodeMirror-linenumber CodeMirror-gutter-elt"><div>10</div></div></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-cursors" style=""></div><div class="CodeMirror-code" role="presentation" contenteditable="true" autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style=""><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">1</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">CREATE</span> <span class="cm-keyword">TABLE</span> Employee <span class="cm-bracket">(</span>Empno <span class="cm-type">INT</span><span class="cm-bracket">(</span><span class="cm-number">4</span><span class="cm-bracket">)</span> <span class="cm-keyword">PRIMARY</span> <span class="cm-keyword">KEY</span><span class="cm-punctuation">,</span> Empname <span class="cm-type">VARCHAR</span><span class="cm-bracket">(</span><span class="cm-number">20</span><span class="cm-bracket">)</span><span class="cm-punctuation">,</span> Desig <span class="cm-type">VARCHAR</span><span class="cm-bracket">(</span><span class="cm-number">10</span><span class="cm-bracket">)</span><span class="cm-punctuation">,</span> Dept <span class="cm-type">VARCHAR</span><span class="cm-bracket">(</span><span class="cm-number">10</span><span class="cm-bracket">)</span><span class="cm-punctuation">,</span> Age <span class="cm-type">INT</span><span class="cm-bracket">(</span><span class="cm-number">2</span><span class="cm-bracket">)</span><span class="cm-punctuation">,</span> Place <span class="cm-type">VARCHAR</span><span class="cm-bracket">(</span><span class="cm-number">10</span><span class="cm-bracket">))</span><span class="cm-punctuation">;</span></span></pre></div><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">2</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">INSERT</span> <span class="cm-keyword">INTO</span> Employee <span class="cm-keyword">VALUES</span> <span class="cm-bracket">(</span><span class="cm-number">1221</span><span class="cm-punctuation">,</span> <span class="cm-string">'Sidharth'</span><span class="cm-punctuation">,</span> <span class="cm-string">'Officer'</span><span class="cm-punctuation">,</span> <span class="cm-string">'Accounts'</span><span class="cm-punctuation">,</span> <span class="cm-number">45</span><span class="cm-punctuation">,</span> <span class="cm-string">'Salem'</span><span class="cm-bracket">)</span><span class="cm-punctuation">,</span> <span class="cm-bracket">(</span><span class="cm-number">1224</span><span class="cm-punctuation">,</span> <span class="cm-string">'Abinaya'</span><span class="cm-punctuation">,</span> <span class="cm-string">'Manager'</span><span class="cm-punctuation">,</span> <span class="cm-string">'Admin'</span><span class="cm-punctuation">,</span> <span class="cm-number">28</span><span class="cm-punctuation">,</span> <span class="cm-string">'Anna Nagar'</span><span class="cm-bracket">)</span><span class="cm-punctuation">,</span> <span class="cm-bracket">(</span><span class="cm-number">1225</span><span class="cm-punctuation">,</span> <span class="cm-string">'Rah2ul'</span><span class="cm-punctuation">,</span> <span class="cm-string">'Officer'</span><span class="cm-punctuation">,</span> <span class="cm-string">'Accounts'</span><span class="cm-punctuation">,</span> <span class="cm-number">31</span><span class="cm-punctuation">,</span> <span class="cm-string">'Anna Nagar'</span><span class="cm-bracket">)</span><span class="cm-punctuation">;</span></span></pre></div><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">3</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">ALTER</span> <span class="cm-keyword">TABLE</span> Employee <span class="cm-keyword">ADD</span> <span class="cm-bracket">(</span>doj <span class="cm-type">DATE</span><span class="cm-bracket">)</span><span class="cm-punctuation">;</span></span></pre></div><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">4</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">UPDATE</span> Employee <span class="cm-keyword">SET</span> doj<span class="cm-operator">=</span><span class="cm-string">'2010-03-21'</span> <span class="cm-keyword">WHERE</span> Empno<span class="cm-operator">=</span><span class="cm-number">1221</span><span class="cm-punctuation">;</span></span></pre></div><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">5</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">UPDATE</span> Employee <span class="cm-keyword">SET</span> doj<span class="cm-operator">=</span><span class="cm-string">'2018-06-17'</span> <span class="cm-keyword">WHERE</span> Empno<span class="cm-operator">=</span><span class="cm-number">1224</span><span class="cm-punctuation">;</span></span></pre></div><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">6</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">UPDATE</span> Employee <span class="cm-keyword">SET</span> doj<span class="cm-operator">=</span><span class="cm-string">'2018-01-02'</span> <span class="cm-keyword">WHERE</span> Empno<span class="cm-operator">=</span><span class="cm-number">1225</span><span class="cm-punctuation">;</span></span></pre></div><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">7</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">SELECT</span> <span class="cm-operator">*</span> <span class="cm-keyword">FROM</span> Employee <span class="cm-keyword">WHERE</span> doj <span class="cm-keyword">IS</span> <span class="cm-atom">NULL</span><span class="cm-punctuation">;</span></span></pre></div><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">8</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="">​</span></span></pre></div><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">9</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">SELECT</span> <span class="cm-operator">*</span> <span class="cm-keyword">FROM</span> Employeeந</span></pre></div><div style="position: relative;"><div class="CodeMirror-gutter-wrapper" aria-hidden="true" contenteditable="false" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" style="left: 0px; width: 21px;">10</div></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">SELECT</span> <span class="cm-operator">*</span> <span class="cm-keyword">FROM</span> Employee <span class="cm-keyword">WHERE</span> doj <span class="cm-operator">&gt;</span> <span class="cm-string">'2018-01-01'</span><span class="cm-punctuation">;</span></span></pre></div></div></div></div></div></div><div style="position: absolute; height: 35px; width: 1px; border-bottom: 0px solid transparent; top: 299px;"></div><div class="CodeMirror-gutters" style="height: 334px; left: 0px;"><div class="CodeMirror-gutter CodeMirror-linenumbers" style="width: 29px;"></div></div></div></div>
                     </div>
                 </div>
 
@@ -311,10 +303,10 @@
                 <div class="flex flex-col min-h-[330px] bg-white">
                     <div class="bg-slate-50 px-3 py-1.5 flex items-center justify-between border-b border-slate-200">
                         <span id="output-header-label" class="text-xs font-bold text-slate-600">Result (வெளியீடு)</span>
-                        <span id="run-status" class="text-xs font-semibold text-slate-500">Run ❯ அழுத்தி இயக்கவும்</span>
+                        <span id="run-status" class="text-xs font-semibold text-slate-500">Run ❯ அழுத்தி நேரடியாக இயக்கவும்</span>
                     </div>
                     <div id="output-panel" class="p-4 flex-1 flex flex-col justify-between bg-white text-slate-900 overflow-auto">
-                        <div id="console-lines" class="code-font text-xs sm:text-sm whitespace-pre-wrap leading-relaxed space-y-1.5"></div>
+                        <div id="console-lines" class="code-font text-xs sm:text-sm whitespace-pre-wrap leading-relaxed space-y-1.5"><div class="text-emerald-700 font-semibold text-xs">✓ Query OK: Table 'Employee' created.</div><div class="text-emerald-700 font-semibold text-xs">✓ Query OK: 3 row(s) inserted into 'Employee'.</div><div class="text-emerald-700 font-semibold text-xs">✓ Query OK: Column 'doj' added to 'Employee'.</div><div class="text-emerald-700 font-semibold text-xs">✓ Query OK: 1 row(s) updated in 'Employee'.</div><div class="text-emerald-700 font-semibold text-xs">✓ Query OK: 1 row(s) updated in 'Employee'.</div><div class="text-emerald-700 font-semibold text-xs">✓ Query OK: 1 row(s) updated in 'Employee'.</div><div class="text-slate-500 italic text-xs my-1">Empty set (0.00 sec)</div><table class="w3-sql-table"><thead><tr><th>Empno</th><th>Empname</th><th>Desig</th><th>Dept</th><th>Age</th><th>Place</th><th>doj</th></tr></thead><tbody><tr><td>1224</td><td>Abinaya</td><td>Manager</td><td>Admin</td><td>28</td><td>Anna Nagar</td><td>2018-06-17</td></tr><tr><td>1225</td><td>Rahul</td><td>Officer</td><td>Accounts</td><td>31</td><td>Anna Nagar</td><td>2018-01-02</td></tr></tbody></table></div>
                         <div id="output-chart" class="mt-3 flex justify-center"></div>
                     </div>
                 </div>
@@ -326,12 +318,21 @@
     <div id="print-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/90 flex-col">
         <!-- Modal Top Bar -->
         <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 shrink-0">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-1 bg-indigo-600 text-xs font-bold rounded">HD RECORD PREVIEW</span>
+                <div class="flex items-center gap-1.5 ml-1">
+                    <button id="prev-preview-btn" onclick="navigatePrintPreview(-1)" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs rounded-lg border border-slate-600 transition cursor-pointer" disabled="">
+                        ◀ முந்தைய (Prev)
+                    </button>
+                    <span id="preview-page-indicator" class="text-xs font-bold text-amber-300 px-2">1 / 10</span>
+                    <button id="next-preview-btn" onclick="navigatePrintPreview(1)" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs rounded-lg border border-slate-600 transition cursor-pointer">
+                        அடுத்த (Next) ▶
+                    </button>
+                </div>
             </div>
             <div class="flex items-center gap-3">
                 <button onclick="triggerActualPrint()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm rounded-lg shadow flex items-center gap-2 cursor-pointer">
-                    <svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+                    <svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"></path></svg>
                     இப்போது அச்சிடு (Print Now)
                 </button>
                 <button onclick="closePrintPreview()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold text-xs sm:text-sm rounded-lg cursor-pointer">
@@ -342,40 +343,77 @@
         <!-- Scrollable Preview Canvas -->
         <div class="flex-1 overflow-auto p-4 sm:p-8 flex justify-start lg:justify-center items-start">
             <div id="preview-notebook-container" class="notebook-preview-sheet rounded-sm">
-                <!-- Cloned from #print-area dynamically -->
+                <div class="print-left-page">
+                    <div class="print-section-title" style="margin-top: 0; margin-bottom: 8px;">OUTPUT:</div>
+                    <div class="print-output-box">Enter a Number: 4
+Factorial of 4 is 24
+The sum of the series is 76.0</div>
+                    <div style="margin-top: 16px; display: flex; justify-content: center;"></div>
+                    <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
+                </div>
+                <div class="print-right-page">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; color: #1e293b;">
+                        <span>EX. NO: 1</span>
+                        <span>DATE: 10/12/2026</span>
+                    </div>
+                    <div style="text-align: center; font-weight: 700; text-decoration: underline; font-size: 14px; color: #0f172a; margin: 2px 0 4px 0;">CALCULATE FACTORIAL AND SUM OF SERIES</div>
+
+                    <div class="print-section-title">AIM:</div>
+                    <div style="font-size: 13px; color: #0f172a; line-height: 24px;">To calculate the factorial of a given number and sum of the series 1¹/1 + 2²/2 + ... + nⁿ/n using for loop.</div>
+
+                    <div class="print-section-title">CODING:</div>
+                    <pre class="print-code-block">n = int(input("Enter a Number: "))
+fact = 1
+s = 0
+for i in range(1, n + 1):
+    fact = fact * i
+    s = s + (i ** i) / i
+print("Factorial of", n, "is", fact)
+print("The sum of the series is", s)</pre>
+
+                    <div class="print-section-title" style="margin-top: 10px;">CONCLUSION:</div>
+                    <div style="font-size: 13px; color: #0f172a; line-height: 24px;">The above program executed successfully.</div>
+                    <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- PRINT AREA: RECORD NOTEBOOK LAYOUT (Left: Unruled Output | Right: Ruled Aim, Coding, Conclusion) -->
     <div id="print-area">
-        <!-- LEFT PAGE: UNRULED WHITE SHEET (OUTPUT ONLY) -->
-        <div class="print-left-page">
-            <div class="print-section-title" style="margin-top: 0; margin-bottom: 8px;">OUTPUT:</div>
-            <div id="print-output-text" class="print-output-box"></div>
-            <div id="print-output-chart" style="margin-top: 16px; display: flex; justify-content: center;"></div>
-            <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
-        </div>
+                <div class="print-left-page">
+                    <div class="print-section-title" style="margin-top: 0; margin-bottom: 8px;">OUTPUT:</div>
+                    <div class="print-output-box">Enter a Number: 4
+Factorial of 4 is 24
+The sum of the series is 76.0</div>
+                    <div style="margin-top: 16px; display: flex; justify-content: center;"></div>
+                    <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
+                </div>
+                <div class="print-right-page">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; color: #1e293b;">
+                        <span>EX. NO: 1</span>
+                        <span>DATE: 10/12/2026</span>
+                    </div>
+                    <div style="text-align: center; font-weight: 700; text-decoration: underline; font-size: 14px; color: #0f172a; margin: 2px 0 4px 0;">CALCULATE FACTORIAL AND SUM OF SERIES</div>
 
-        <!-- RIGHT PAGE: RULED NOTEBOOK SHEET (TITLE, AIM, CODING, CONCLUSION) -->
-        <div class="print-right-page">
-            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; color: #1e293b;">
-                <span id="print-ex-no">EX. NO: 1</span>
-                <span id="print-date">DATE: 10/12/2026</span>
+                    <div class="print-section-title">AIM:</div>
+                    <div style="font-size: 13px; color: #0f172a; line-height: 24px;">To calculate the factorial of a given number and sum of the series 1¹/1 + 2²/2 + ... + nⁿ/n using for loop.</div>
+
+                    <div class="print-section-title">CODING:</div>
+                    <pre class="print-code-block">n = int(input("Enter a Number: "))
+fact = 1
+s = 0
+for i in range(1, n + 1):
+    fact = fact * i
+    s = s + (i ** i) / i
+print("Factorial of", n, "is", fact)
+print("The sum of the series is", s)</pre>
+
+                    <div class="print-section-title" style="margin-top: 10px;">CONCLUSION:</div>
+                    <div style="font-size: 13px; color: #0f172a; line-height: 24px;">The above program executed successfully.</div>
+                    <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
+                </div>
             </div>
-            <div id="print-title" style="text-align: center; font-weight: 700; text-decoration: underline; font-size: 14px; color: #0f172a; margin: 2px 0 4px 0;"></div>
-
-            <div class="print-section-title">AIM:</div>
-            <div id="print-aim" style="font-size: 13px; color: #0f172a; line-height: 24px;"></div>
-
-            <div class="print-section-title">CODING:</div>
-            <pre id="print-code" class="print-code-block"></pre>
-
-            <div class="print-section-title" style="margin-top: 10px;">CONCLUSION:</div>
-            <div style="font-size: 13px; color: #0f172a; line-height: 24px;">The above program executed successfully.</div>
-            <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
-        </div>
-    </div>
 
     <script>
         // Exact Practical Programs from uploaded Class 12 CS Textbook PDF with Bilingual Support (Tamil & English)
@@ -753,51 +791,6 @@ Enter Social Mark = 73
                 </div>`;
         }
 
-        // Initialize CodeMirror, Dropdown & First Program
-        function init() {
-            cmEditor = CodeMirror.fromTextArea(document.getElementById('code-editor'), {
-                mode: "python",
-                theme: "default",
-                lineNumbers: true,
-                indentUnit: 4,
-                tabSize: 4,
-                indentWithTabs: false,
-                autofocus: false,
-                extraKeys: {
-                    "Tab": function(cm) {
-                        cm.replaceSelection("    ", "end");
-                    }
-                }
-            });
-            updateLanguageUI();
-            populateDropdown();
-            selectProgram(0);
-            // Preload real CPython engine in background so Run is instant
-            getPyodideEngine().catch(() => {});
-        }
-
-        // Load selected practical program
-        function selectProgram(index) {
-            currentIndex = parseInt(index, 10);
-            const prog = practicalPrograms[currentIndex];
-
-            document.getElementById('ex-badge').textContent = prog.exNo;
-            document.getElementById('prog-title-badge').textContent = prog.title;
-            document.getElementById('question-text').textContent = (currentLang === 'ta') ? prog.questionTa : prog.questionEn;
-            
-            // Switch syntax mode between SQL (Ex 6 & 7) and Python
-            const isSQL = (currentIndex === 5 || currentIndex === 6);
-            document.getElementById('mode-pill').textContent = isSQL ? "MySQL / SQL" : "Python 3.11";
-            if (cmEditor) {
-                cmEditor.setOption("mode", isSQL ? "text/x-mysql" : "python");
-                cmEditor.setValue(prog.code);
-                setTimeout(() => cmEditor.refresh(), 50);
-            } else {
-                const ta = document.getElementById('code-editor');
-                if (ta) ta.value = prog.code;
-            }
-
-            lastExecutedOutput = prog.output;
         // Initialize CodeMirror, Dropdown & First Program (With safe fallback if CDN is slow on mobile data)
         function init() {
             const ta = document.getElementById('code-editor');
@@ -830,6 +823,51 @@ Enter Social Mark = 73
             // Preload real CPython engine in background so Run is instant
             getPyodideEngine().catch(() => {});
         }
+
+        // Load selected practical program
+        function selectProgram(index) {
+            currentIndex = parseInt(index, 10);
+            const prog = practicalPrograms[currentIndex];
+
+            const dropdown = document.getElementById('program-select');
+            if (dropdown) dropdown.value = currentIndex;
+
+            document.getElementById('ex-badge').textContent = prog.exNo;
+            document.getElementById('prog-title-badge').textContent = prog.title;
+            document.getElementById('question-text').textContent = (currentLang === 'ta') ? prog.questionTa : prog.questionEn;
+            
+            // Switch syntax mode between SQL (Ex 6 & 7) and Python
+            const isSQL = (currentIndex === 5 || currentIndex === 6);
+            document.getElementById('mode-pill').textContent = isSQL ? "MySQL / SQL" : "Python 3.11";
+            if (cmEditor) {
+                cmEditor.setOption("mode", isSQL ? "text/x-mysql" : "python");
+                cmEditor.setValue(prog.code);
+                setTimeout(() => cmEditor.refresh(), 50);
+            } else {
+                const ta = document.getElementById('code-editor');
+                if (ta) ta.value = prog.code;
+            }
+
+            lastExecutedOutput = prog.output;
+            const consoleLines = document.getElementById('console-lines');
+            const chartDiv = document.getElementById('output-chart');
+            const status = document.getElementById('run-status');
+
+            if (isSQL) {
+                consoleLines.innerHTML = '';
+                try { executeRealSqlScript(prog.code); } catch (e) {}
+            } else {
+                consoleLines.innerHTML = `<div class="text-slate-700">${escapeHTML(prog.output)}</div>`;
+            }
+
+            if (prog.hasChart) {
+                chartDiv.innerHTML = getChartSVG();
+            } else {
+                chartDiv.innerHTML = '';
+            }
+
+            status.textContent = (currentLang === 'ta') ? "Run ❯ அழுத்தி நேரடியாக இயக்கவும்" : "Click Run ❯ to execute";
+            status.className = "text-xs font-semibold text-slate-500";
         }
 
         function resetCurrentCode() {
@@ -1460,33 +1498,73 @@ _out.flush()
 
         // Populate Print Notebook View and Show HD Preview Modal First
         function openPrintPreview() {
+            const dropdown = document.getElementById('program-select');
+            if (dropdown && dropdown.selectedIndex >= 0) {
+                const selectedIdx = dropdown.selectedIndex;
+                if (selectedIdx !== currentIndex) {
+                    selectProgram(selectedIdx);
+                }
+            }
+
             const prog = practicalPrograms[currentIndex];
             const ta = document.getElementById('code-editor');
             const editedCode = cmEditor ? cmEditor.getValue() : (ta ? ta.value : prog.code);
             const dateVal = document.getElementById('date-input').value;
+            const outputContent = lastExecutedOutput || prog.output;
 
-            // Right Page (Ruled Notebook: Title, Aim, Coding, Conclusion)
-            document.getElementById('print-ex-no').textContent = prog.exNo;
-            document.getElementById('print-date').textContent = "DATE: " + dateVal;
-            document.getElementById('print-title').textContent = prog.title;
-            document.getElementById('print-aim').textContent = prog.aim;
-            document.getElementById('print-code').textContent = editedCode;
-
-            // Left Page (Unruled White Sheet: Live Executed Output Only)
-            document.getElementById('print-output-text').textContent = lastExecutedOutput || prog.output;
-            const printChart = document.getElementById('print-output-chart');
+            let chartHTML = '';
             if (prog.hasChart || editedCode.includes('matplotlib') || editedCode.includes('plt.')) {
                 const screenChart = document.getElementById('output-chart');
-                printChart.innerHTML = screenChart.innerHTML ? screenChart.innerHTML : getChartSVG();
-            } else {
-                printChart.innerHTML = '';
+                chartHTML = (screenChart && screenChart.innerHTML) ? screenChart.innerHTML : getChartSVG();
             }
 
-            // Copy formatted print sheet into interactive preview modal
-            const printAreaHTML = document.getElementById('print-area').innerHTML;
-            document.getElementById('preview-notebook-container').innerHTML = printAreaHTML;
+            const sheetHTML = `
+                <div class="print-left-page">
+                    <div class="print-section-title" style="margin-top: 0; margin-bottom: 8px;">OUTPUT:</div>
+                    <div class="print-output-box">${escapeHTML(outputContent)}</div>
+                    <div style="margin-top: 16px; display: flex; justify-content: center;">${chartHTML}</div>
+                    <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
+                </div>
+                <div class="print-right-page">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; color: #1e293b;">
+                        <span>${escapeHTML(prog.exNo)}</span>
+                        <span>DATE: ${escapeHTML(dateVal)}</span>
+                    </div>
+                    <div style="text-align: center; font-weight: 700; text-decoration: underline; font-size: 14px; color: #0f172a; margin: 2px 0 4px 0;">${escapeHTML(prog.title)}</div>
+
+                    <div class="print-section-title">AIM:</div>
+                    <div style="font-size: 13px; color: #0f172a; line-height: 24px;">${escapeHTML(prog.aim)}</div>
+
+                    <div class="print-section-title">CODING:</div>
+                    <pre class="print-code-block">${escapeHTML(editedCode)}</pre>
+
+                    <div class="print-section-title" style="margin-top: 10px;">CONCLUSION:</div>
+                    <div style="font-size: 13px; color: #0f172a; line-height: 24px;">The above program executed successfully.</div>
+                    <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
+                </div>
+            `;
+
+            // Update both actual print area and interactive preview modal with fresh HTML
+            document.getElementById('print-area').innerHTML = sheetHTML;
+            document.getElementById('preview-notebook-container').innerHTML = sheetHTML;
+
+            // Update Prev / Next Navigation Controls inside Print Preview
+            const prevBtn = document.getElementById('prev-preview-btn');
+            const nextBtn = document.getElementById('next-preview-btn');
+            const indicator = document.getElementById('preview-page-indicator');
+            if (prevBtn) prevBtn.disabled = (currentIndex <= 0);
+            if (nextBtn) nextBtn.disabled = (currentIndex >= practicalPrograms.length - 1);
+            if (indicator) indicator.textContent = `${currentIndex + 1} / ${practicalPrograms.length}`;
 
             document.getElementById('print-preview-modal').classList.add('active');
+        }
+
+        function navigatePrintPreview(delta) {
+            const newIdx = currentIndex + delta;
+            if (newIdx >= 0 && newIdx < practicalPrograms.length) {
+                selectProgram(newIdx);
+                openPrintPreview();
+            }
         }
 
         function closePrintPreview() {
@@ -1516,5 +1594,5 @@ _out.flush()
             window.addEventListener("load", init);
         }
     </script>
-</body>
-</html>
+
+</body></html>
