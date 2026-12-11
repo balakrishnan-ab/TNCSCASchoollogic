@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12th Computer Science Practical Record & Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CodeMirror for Professional Python Syntax Highlighting & Line Numbers -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+    <!-- Real CPython 3.11 WebAssembly Compiler (Pyodide - Full native Python, csv, sqlite3, matplotlib) -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #E7E9EB; /* W3Schools Clean Light Gray Canvas */
+            color: #0f172a;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .code-font {
+            font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        /* W3Schools Tryit Style Split Pane & Editor (Mobile & Cross-Browser Friendly) */
+        .CodeMirror {
+            font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+            height: 100% !important;
+            min-height: 300px;
+            flex: 1;
+            background: #ffffff !important;
+            color: #000000 !important;
+            touch-action: manipulation;
+        }
+        .CodeMirror-gutters {
+            background: #f8fafc !important;
+            border-right: 1px solid #e2e8f0 !important;
+        }
+        .w3-green-btn {
+            background-color: #04AA6D;
+            color: #ffffff;
+        }
+        .w3-green-btn:hover {
+            background-color: #059862;
+        }
+        /* W3Schools SQL Result Table Styling */
+        .w3-sql-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            background: #ffffff;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
+        }
+        .w3-sql-table th {
+            background-color: #04AA6D;
+            color: white;
+            text-align: left;
+            padding: 6px 10px;
+            border: 1px solid #038c5a;
+        }
+        .w3-sql-table td {
+            padding: 6px 10px;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+        .w3-sql-table tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        /* Print Layout Styles (Hidden on Screen, Visible ONLY during Print) */
+        #print-area {
+            display: none;
+        }
+
+        /* Screen Preview Modal for Record Notebook */
+        #print-preview-modal.active {
+            display: flex;
+        }
+        .notebook-preview-sheet {
+            width: 297mm;
+            min-height: 210mm;
+            background: #ffffff;
+            display: flex;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            margin: auto;
+        }
+        .print-left-page {
+            width: 44.44%;
+            min-height: 210mm;
+            padding: 14mm 12mm 16mm 12mm;
+            box-sizing: border-box;
+            border-right: 1px dashed #cbd5e1;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .print-right-page {
+            width: 55.56%;
+            min-height: 210mm;
+            padding: 12mm 12mm 16mm 22mm;
+            box-sizing: border-box;
+            position: relative;
+            background-color: #ffffff;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 23px,
+                #cbd5e1 24px
+            );
+            background-position: 0 12mm;
+            line-height: 24px;
+        }
+        .print-footnote {
+            position: absolute;
+            bottom: 5mm;
+            left: 12mm;
+            right: 12mm;
+            font-size: 9.5px;
+            color: #475569;
+            text-align: center;
+            border-top: 0.5px solid #cbd5e1;
+            padding-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+        .print-right-page .print-footnote {
+            left: 22mm;
+        }
+        .print-right-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 16mm;
+            width: 2px;
+            border-left: 1px solid #ef4444;
+            border-right: 1px solid #ef4444;
+        }
+        .print-section-title {
+            font-weight: 700;
+            text-decoration: underline;
+            color: #1e293b;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+        .print-code-block {
+            font-family: 'Fira Code', monospace;
+            font-size: 11.5px;
+            line-height: 24px;
+            white-space: pre-wrap;
+            color: #0f172a;
+            margin: 0;
+        }
+        .print-output-box {
+            border: 1.5px solid #334155;
+            border-radius: 6px;
+            padding: 12px;
+            background: #f8fafc;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            color: #0f172a;
+            margin-top: 10px;
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+            html, body {
+                width: 297mm !important;
+                height: 210mm !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            #screen-ui,
+            #print-preview-modal,
+            .fixed {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+                background: transparent !important;
+            }
+            #print-area {
+                display: -webkit-box !important;
+                display: -ms-flexbox !important;
+                display: flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 297mm !important;
+                height: 210mm !important;
+                z-index: 999999 !important;
+                background: #ffffff !important;
+            }
+            #print-area * {
+                visibility: visible !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- SCREEN UI -->
+    <div id="screen-ui" class="max-w-7xl w-full mx-auto p-3 sm:p-5 flex-1 flex flex-col gap-4">
+        
+        <!-- Top Header & Program Selector Dropdown -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 sm:p-4 flex flex-col gap-3">
+            <!-- Author / School Header Banner -->
+            <div class="bg-gradient-to-r from-indigo-50 via-slate-50 to-indigo-50 border border-indigo-100 rounded-lg px-3.5 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-sm">
+                    <span class="font-bold text-indigo-900 tracking-wide">அ. பாலகிருஷ்ணன்</span>
+                    <span class="text-indigo-300 hidden sm:inline">•</span>
+                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-800 font-semibold text-xs rounded-md">கணினி பயிற்றுநர் நிலை - 1</span>
+                </div>
+                <div class="text-xs font-semibold text-slate-700">
+                    அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="flex items-center justify-between sm:justify-start gap-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-md">12th CS</span>
+                        <h1 id="main-heading" class="font-bold text-slate-800 text-sm sm:text-base">கணினி அறிவியல் செய்முறைப் பயிற்சிகள்</h1>
+                    </div>
+                    <!-- Bilingual Toggle Button (Tamil / English) -->
+                    <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold rounded-lg transition cursor-pointer">
+                        🌐 English
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <label id="select-label" for="program-select" class="text-xs font-semibold text-slate-500 hidden md:inline">பயிற்சி தேர்வு:</label>
+                    <select id="program-select" onchange="selectProgram(this.value)" class="flex-1 sm:w-80 bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                        <!-- Options populated by JS -->
+                    </select>
+                    <input type="text" id="date-input" value="10/12/2026" title="Date for Record" class="w-24 bg-slate-50 border border-slate-300 text-slate-700 text-xs font-medium rounded-lg px-2.5 py-2 text-center focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Display Box (Top) -->
+        <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3.5 sm:p-4 shadow-sm">
+            <div class="flex items-center gap-2 mb-1">
+                <span id="ex-badge" class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">EX. NO: 1</span>
+                <span id="prog-title-badge" class="text-xs font-bold text-slate-700 uppercase tracking-wide"></span>
+            </div>
+            <p id="question-text" class="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed font-medium"></p>
+        </div>
+
+        <!-- Main Workspace: W3Schools Tryit Style Split Editor & Live Result -->
+        <div class="bg-white rounded-xl shadow-md border border-slate-300 overflow-hidden flex flex-col flex-1">
+            <!-- W3Schools Tryit Top Action Toolbar -->
+            <div class="bg-[#E7E9EB] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-300">
+                <div class="flex items-center gap-2">
+                    <button onclick="runCode()" class="w3-green-btn flex items-center justify-center gap-1.5 px-5 py-2 active:scale-95 font-bold text-xs sm:text-sm rounded-md shadow-sm transition cursor-pointer">
+                        <span id="run-btn-text">Run ❯</span>
+                    </button>
+                    <button id="reset-btn" onclick="resetCurrentCode()" class="text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 px-3 py-2 rounded-md transition cursor-pointer">
+                        மீட்டமை (Reset)
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span id="engine-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-600">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Native Compiler Ready
+                    </span>
+                    <button onclick="openPrintPreview()" class="flex items-center justify-center gap-1.5 px-4 py-2 bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-md shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+                        <span id="print-btn-text">அச்சிடு (Print Record)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Split Grid: Left Code Editor | Right Natural Output -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-300 flex-1">
+                <!-- Left Side: Clean W3Schools Style Editor -->
+                <div class="flex flex-col min-h-[330px] bg-white">
+                    <div class="bg-slate-50 px-3 py-1.5 flex items-center justify-between border-b border-slate-200">
+                        <span id="code-header-label" class="text-xs font-bold text-slate-600">Source Code (நிரல்)</span>
+                        <span id="mode-pill" class="text-[11px] font-mono font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Python 3.11</span>
+                    </div>
+                    <div id="editor-wrapper" class="flex-1 flex flex-col overflow-hidden">
+                        <textarea id="code-editor"></textarea>
+                    </div>
+                </div>
+
+                <!-- Right Side: Natural W3Schools Result Window -->
+                <div class="flex flex-col min-h-[330px] bg-white">
+                    <div class="bg-slate-50 px-3 py-1.5 flex items-center justify-between border-b border-slate-200">
+                        <span id="output-header-label" class="text-xs font-bold text-slate-600">Result (வெளியீடு)</span>
+                        <span id="run-status" class="text-xs font-semibold text-slate-500">Run ❯ அழுத்தி இயக்கவும்</span>
+                    </div>
+                    <div id="output-panel" class="p-4 flex-1 flex flex-col justify-between bg-white text-slate-900 overflow-auto">
+                        <div id="console-lines" class="code-font text-xs sm:text-sm whitespace-pre-wrap leading-relaxed space-y-1.5"></div>
+                        <div id="output-chart" class="mt-3 flex justify-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE PRINT PREVIEW MODAL (Shows Record Notebook First, Then Prints!) -->
+    <div id="print-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/90 flex-col">
+        <!-- Modal Top Bar -->
+        <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 shrink-0">
+            <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 bg-indigo-600 text-xs font-bold rounded">HD RECORD PREVIEW</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="triggerActualPrint()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm rounded-lg shadow flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+                    இப்போது அச்சிடு (Print Now)
+                </button>
+                <button onclick="closePrintPreview()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold text-xs sm:text-sm rounded-lg cursor-pointer">
+                    ✕ மூடு
+                </button>
+            </div>
+        </div>
+        <!-- Scrollable Preview Canvas -->
+        <div class="flex-1 overflow-auto p-4 sm:p-8 flex justify-start lg:justify-center items-start">
+            <div id="preview-notebook-container" class="notebook-preview-sheet rounded-sm">
+                <!-- Cloned from #print-area dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINT AREA: RECORD NOTEBOOK LAYOUT (Left: Unruled Output | Right: Ruled Aim, Coding, Conclusion) -->
+    <div id="print-area">
+        <!-- LEFT PAGE: UNRULED WHITE SHEET (OUTPUT ONLY) -->
+        <div class="print-left-page">
+            <div class="print-section-title" style="margin-top: 0; margin-bottom: 8px;">OUTPUT:</div>
+            <div id="print-output-text" class="print-output-box"></div>
+            <div id="print-output-chart" style="margin-top: 16px; display: flex; justify-content: center;"></div>
+            <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
+        </div>
+
+        <!-- RIGHT PAGE: RULED NOTEBOOK SHEET (TITLE, AIM, CODING, CONCLUSION) -->
+        <div class="print-right-page">
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; color: #1e293b;">
+                <span id="print-ex-no">EX. NO: 1</span>
+                <span id="print-date">DATE: 10/12/2026</span>
+            </div>
+            <div id="print-title" style="text-align: center; font-weight: 700; text-decoration: underline; font-size: 14px; color: #0f172a; margin: 2px 0 4px 0;"></div>
+
+            <div class="print-section-title">AIM:</div>
+            <div id="print-aim" style="font-size: 13px; color: #0f172a; line-height: 24px;"></div>
+
+            <div class="print-section-title">CODING:</div>
+            <pre id="print-code" class="print-code-block"></pre>
+
+            <div class="print-section-title" style="margin-top: 10px;">CONCLUSION:</div>
+            <div style="font-size: 13px; color: #0f172a; line-height: 24px;">The above program executed successfully.</div>
+            <div class="print-footnote">அ. பாலகிருஷ்ணன், கணினி பயிற்றுநர் நிலை-1, அரசு மேல்நிலைப்பள்ளி, தேவனங்குறிச்சி, நாமக்கல் மாவட்டம்</div>
+        </div>
+    </div>
+
+    <script>
+        // Exact Practical Programs from uploaded Class 12 CS Textbook PDF with Bilingual Support (Tamil & English)
+        const practicalPrograms = [
+            {
+                id: 0,
+                exNo: "EX. NO: 1",
+                dropdownTa: "1. தொடர் பெருக்கம் & தொடரின் கூடுதல் (1a & 1b)",
+                dropdownEn: "1. Calculate Factorial & Sum of Series (1a & 1b)",
+                title: "CALCULATE FACTORIAL AND SUM OF SERIES",
+                questionTa: "1(அ) கொடுக்கப்பட்ட எண்ணின் தொடர் பெருக்கத்தைக் (Factorial) கணக்கிடும் பைத்தான் நிரலை for மடக்கைப் பயன்படுத்தி எழுதுக (உள்ளிணைந்த factorial() செயற்கூறைப் பயன்படுத்தக் கூடாது).\n1(ஆ) 1¹/1 + 2²/2 + 3³/3 + ....... + nⁿ/n என்ற தொடரின் கூடுதலைக் கணக்கிடும் பைத்தான் நிரலை எழுதுக.",
+                questionEn: "1(a) Write a program to calculate the factorial of the given number using for loop (Don't use built-in function factorial).\n1(b) Write a program to sum the series 1¹/1 + 2²/2 + 3³/3 + ....... + nⁿ/n.",
+                aim: "To calculate the factorial of a given number and sum of the series 1¹/1 + 2²/2 + ... + nⁿ/n using for loop.",
+                code: `n = int(input("Enter a Number: "))
+fact = 1
+s = 0
+for i in range(1, n + 1):
+    fact = fact * i
+    s = s + (i ** i) / i
+print("Factorial of", n, "is", fact)
+print("The sum of the series is", s)`,
+                output: `Enter a Number: 4
+Factorial of 4 is 24
+The sum of the series is 76.0`,
+                hasChart: false
+            },
+            {
+                id: 1,
+                exNo: "EX. NO: 2",
+                dropdownTa: "2. ஒற்றை/இரட்டை எண் & சரத்தைத் தலைகீழாக்குதல் (2a & 2b)",
+                dropdownEn: "2. Odd or Even & Reverse the String (2a & 2b)",
+                title: "ODD OR EVEN & REVERSE THE STRING",
+                questionTa: "2(அ) செயற்கூறுகளைப் (Functions) பயன்படுத்தி கொடுக்கப்பட்ட எண் ஒற்றைப்படையா அல்லது இரட்டைப்படையா எனச் சோதிக்கும் பைத்தான் நிரலை எழுதுக.\n2(ஆ) கொடுக்கப்பட்ட சரத்தைத் (String) தலைகீழாக மாற்றும் பைத்தான் நிரலை எழுதுக (எ.கா: 'wel' = 'lew', Stride செயற்குறியைப் பயன்படுத்தக் கூடாது).",
+                questionEn: "2(a) Write a program using functions to check whether a number is even or odd.\n2(b) Write a program to create reverse of the given string. For example, 'wel' = 'lew' (Don't use string slice with stride operation).",
+                aim: "To check whether a number is odd or even and reverse a given string using user-defined functions.",
+                code: `def oddeven(a):
+    return "Even" if (a % 2 == 0) else "Odd"
+
+def reverse(str1):
+    str2 = ""
+    for i in str1:
+        str2 = i + str2
+    return str2
+
+num = int(input("Enter a number: "))
+print("The given number is", oddeven(num))
+word = input("Enter a String: ")
+print("The reverse of the given string is:", reverse(word))`,
+                output: `Enter a number: 7
+The given number is Odd
+Enter a String: school
+The reverse of the given string is: loohcs`,
+                hasChart: false
+            },
+            {
+                id: 2,
+                exNo: "EX. NO: 3",
+                dropdownTa: "3. மதிப்புகளை உருவாக்கி ஒற்றைப்படை எண்களை நீக்குதல்",
+                dropdownEn: "3. Generate Values and Remove Odd Numbers",
+                title: "GENERATE VALUES AND REMOVE ODD NUMBERS",
+                questionTa: "3. 1 முதல் 10 வரையிலான மதிப்புகளை உருவாக்கி, பட்டியலில் (List) உள்ள அனைத்து ஒற்றைப்படை எண்களையும் நீக்கும் பைத்தான் நிரலை எழுதுக.",
+                questionEn: "3. Write a program to generate values from 1 to 10 and then remove all the odd numbers from the list.",
+                aim: "To generate values from 1 to 10 and then remove all the odd numbers from the list.",
+                code: `num = list(range(1, 11))
+print("Numbers from 1 to 10.....", num)
+for i in num:
+    if (i % 2 == 1):
+        num.remove(i)
+print("The values after removing odd numbers.....", num)`,
+                output: `Numbers from 1 to 10..... [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+The values after removing odd numbers..... [2, 4, 6, 8, 10]`,
+                hasChart: false
+            },
+            {
+                id: 3,
+                exNo: "EX. NO: 4",
+                dropdownTa: "4. பகா எண்கள் & தொகுப்பு (Set) செயல்பாடுகள்",
+                dropdownEn: "4. Generate Prime Numbers and Set Operations",
+                title: "GENERATE PRIME NUMBERS AND SET OPERATIONS",
+                questionTa: "4. பகா எண்களைக் கொண்ட ஒரு தொகுப்பையும் (Set), ஒற்றைப்படை எண்களைக் கொண்ட மற்றொரு தொகுப்பையும் உருவாக்கும் நிரலை எழுதுக. சேர்ப்பு (Union), வெட்டு (Intersection), வேறுபாடு (Difference) மற்றும் சமச்சீர் வேறுபாடு (Symmetric Difference) ஆகியவற்றின் விடையைக் காண்பிக்கவும்.",
+                questionEn: "4. Write a Program that generate a set of prime numbers and another set of odd numbers. Display the result of union, intersection, difference and symmetric difference operations.",
+                aim: "To generate a set of prime numbers and odd numbers, and display union, intersection, difference and symmetric difference.",
+                code: `odd = set(range(1, 10, 2))
+prime = set()
+for i in range(2, 10):
+    for j in range(2, i):
+        if (i % j == 0):
+            break
+    else:
+        prime.add(i)
+print("Odd Numbers:", odd)
+print("Prime Numbers:", prime)
+print("Union:", odd | prime)
+print("Intersection:", odd & prime)
+print("Difference:", odd - prime)
+print("Symmetric Difference:", odd ^ prime)`,
+                output: `Odd Numbers: {1, 3, 5, 7, 9}
+Prime Numbers: {2, 3, 5, 7}
+Union: {1, 2, 3, 5, 7, 9}
+Intersection: {3, 5, 7}
+Difference: {1, 9}
+Symmetric Difference: {1, 2, 9}`,
+                hasChart: false
+            },
+            {
+                id: 4,
+                exNo: "EX. NO: 5",
+                dropdownTa: "5. இனக்குழு (Class) மூலம் சரத்தின் கூறுகளைக் காட்டுதல்",
+                dropdownEn: "5. Display String Elements - Using Class",
+                title: "DISPLAY STRING ELEMENTS USING CLASS",
+                questionTa: "5. இனக்குழுவைப் (Class) பயன்படுத்தி, ஒரு சரத்தை ஏற்றுக்கொண்டு அதில் உள்ள பெரிய எழுத்துக்கள், சிறிய எழுத்துக்கள், உயிரெழுத்துக்கள், மெய்யெழுத்துக்கள் மற்றும் இடைவெளிகளின் எண்ணிக்கையை அச்சிடும் பைத்தான் நிரலை எழுதுக.",
+                questionEn: "5. Write a program to accept a string and print the number of uppercase, lowercase, vowels, consonants and spaces in the given string using Class.",
+                aim: "To accept a string and print the count of uppercase, lowercase, vowels, consonants and spaces using Class.",
+                code: `class String:
+    def __init__(self):
+        self.upper = self.lower = self.vowel = self.consonant = self.space = 0
+        self.string = ""
+    def getstr(self):
+        self.string = input("Enter a String: ")
+    def count(self):
+        for ch in self.string:
+            if ch == ' ':
+                self.space += 1
+            elif ch.isalpha():
+                if ch.isupper():
+                    self.upper += 1
+                else:
+                    self.lower += 1
+                if ch in 'AEIOUaeiou':
+                    self.vowel += 1
+                else:
+                    self.consonant += 1
+    def display(self):
+        print("Uppercase:", self.upper, "\\nLowercase:", self.lower)
+        print("Vowels:", self.vowel, "\\nConsonants:", self.consonant, "\\nSpaces:", self.space)
+
+S = String()
+S.getstr()
+S.count()
+S.display()`,
+                output: `Enter a String: Welcome to Computer Science
+Uppercase: 3 
+Lowercase: 21
+Vowels: 10 
+Consonants: 14 
+Spaces: 3`,
+                hasChart: false
+            },
+            {
+                id: 5,
+                exNo: "EX. NO: 6",
+                dropdownTa: "6. MySQL - Employee அட்டவணை",
+                dropdownEn: "6. MySQL - Employee Table",
+                title: "MYSQL - EMPLOYEE TABLE",
+                questionTa: "6. Empno, Empname, Desig, Dept, Age மற்றும் Place ஆகிய புலங்களுடன் Employee அட்டவணையை உருவாக்கவும். ஐந்து பதிவுகளை உள்ளிடவும். மேலும் இரண்டு பதிவுகளைச் சேர்க்கவும். பணியில் சேர்ந்த தேதி (doj) என்ற புலத்தைச் சேர்த்து, Null மதிப்பைச் சரிபார்த்து, 01/01/2018-க்குப் பிறகு சேர்ந்த பணியாளர்களைப் பட்டியலிடவும்.",
+                questionEn: "6. Create an Employee Table with the fields Empno, Empname, Desig, Dept, Age and Place. Enter five records. Add two more records. Modify structure by adding date of joining (doj). Check for Null value in doj. List the employees who joined after 01/01/2018.",
+                aim: "To create Employee table, insert records, alter structure with doj, check NULL and list employees joined after 01/01/2018.",
+                code: `CREATE TABLE Employee (Empno INT(4) PRIMARY KEY, Empname VARCHAR(20), Desig VARCHAR(10), Dept VARCHAR(10), Age INT(2), Place VARCHAR(10));
+INSERT INTO Employee VALUES (1221, 'Sidharth', 'Officer', 'Accounts', 45, 'Salem'), (1224, 'Abinaya', 'Manager', 'Admin', 28, 'Anna Nagar'), (1225, 'Rahul', 'Officer', 'Accounts', 31, 'Anna Nagar');
+ALTER TABLE Employee ADD (doj DATE);
+UPDATE Employee SET doj='2010-03-21' WHERE Empno=1221;
+UPDATE Employee SET doj='2018-06-17' WHERE Empno=1224;
+UPDATE Employee SET doj='2018-01-02' WHERE Empno=1225;
+SELECT * FROM Employee WHERE doj IS NULL;
+SELECT * FROM Employee WHERE doj > '2018-01-01';`,
+                output: `Empty set (0.00 sec)
++-------+---------+---------+----------+------+------------+------------+
+| Empno | Empname | Desig   | Dept     | Age  | Place      | doj        |
++-------+---------+---------+----------+------+------------+------------+
+|  1224 | Abinaya | Manager | Admin    |   28 | Anna Nagar | 2018-06-17 |
+|  1225 | Rahul   | Officer | Accounts |   31 | Anna Nagar | 2018-01-02 |
++-------+---------+---------+----------+------+------------+------------+`,
+                hasChart: false
+            },
+            {
+                id: 6,
+                exNo: "EX. NO: 7",
+                dropdownTa: "7. MySQL - Student அட்டவணை",
+                dropdownEn: "7. MySQL - Student Table",
+                title: "MYSQL - STUDENT TABLE",
+                questionTa: "7. Reg_No, Sname, Age, Dept, Class ஆகிய புலங்களுடன் Student அட்டவணையை உருவாக்கி தரவுகளை உள்ளிடவும். (i) 'CSE' துறை மாணவர்களைப் பட்டியலிடுக (ii) ME துறையில் 20 வயதுக்கு மேற்பட்டவர்களைப் பட்டியலிடுக (iii) துறை வாரியாகப் பட்டியலிடுக (iv) ME2 வகுப்பை ME1 என மாற்றுக (v) Reg_No தனித்துவத்தைச் சரிபார்க்கவும்.",
+                questionEn: "7. Create Student table with Reg_No, Sname, Age, Dept, Class and enter data. Query: (i) List 'CSE' students (ii) Age >= 20 in ME dept (iii) List department wise (iv) Modify class ME2 to ME1 (v) Check uniqueness of Reg_No.",
+                aim: "To create Student table, insert records and execute SELECT, GROUP BY, UPDATE and DISTINCT queries.",
+                code: `CREATE TABLE Student (Reg_No CHAR(5), Sname VARCHAR(20), Age INT(2), Dept VARCHAR(10), Class CHAR(3));
+INSERT INTO Student VALUES ('M1001','Harish',19,'ME','ME1'), ('M1002','Akash',20,'ME','ME2'), ('C1001','Sneha',20,'CSE','CS1'), ('C1002','Lithya',19,'CSE','CS2');
+SELECT * FROM Student WHERE Dept='CSE';
+SELECT * FROM Student WHERE Age >= 20 AND Dept='ME';
+SELECT * FROM Student GROUP BY Dept ORDER BY Sname;
+UPDATE Student SET Class='ME1' WHERE Class='ME2';
+SELECT DISTINCT Reg_No FROM Student;`,
+                output: `+--------+--------+------+------+-------+
+| Reg_No | Sname  | Age  | Dept | Class |
++--------+--------+------+------+-------+
+| C1001  | Sneha  |   20 | CSE  | CS1   |
+| C1002  | Lithya |   19 | CSE  | CS2   |
++--------+--------+------+------+-------+
++--------+-------+------+------+-------+
+| M1002  | Akash |   20 | ME   | ME2   |
++--------+-------+------+------+-------+`,
+                hasChart: false
+            },
+            {
+                id: 7,
+                exNo: "EX. NO: 8",
+                dropdownTa: "8. Python உடன் CSV கோப்பு (வீரர்கள் விவரம்)",
+                dropdownEn: "8. Python with CSV (Players Score)",
+                title: "PYTHON WITH CSV FILE",
+                questionTa: "8. பைத்தான் நிரலைப் பயன்படுத்தி 10 வீரர்களின் பெயர் மற்றும் அவர்களின் மதிப்பெண்களைப் பெற்று CSV கோப்பில் எழுதவும். ஒரு வீரரின் பெயரை உள்ளீடாகப் பெற்று CSV கோப்பிலிருந்து பெயர் மற்றும் மதிப்பெண்ணைக் காண்பிக்கவும். பெயர் இல்லையெனில் தகுந்த செய்தியைக் காண்பிக்கவும்.",
+                questionEn: "8. Write a program using python to get 10 players name and their score. Write the input in a csv file. Accept a player name using python. Read the csv file to display the name and the score. If the player name is not found give an appropriate message.",
+                aim: "To write players' name and score in a CSV file and search for a specific player's record.",
+                code: `import csv
+with open('player.csv', 'w', newline='') as f:
+    w = csv.writer(f)
+    for _ in range(3):
+        name = input("Player Name?: ")
+        score = int(input("Score: "))
+        w.writerow([name, score])
+
+searchname = input("Enter the name to be searched: ")
+with open('player.csv', 'r') as f:
+    found = [row for row in csv.reader(f) if searchname in row]
+    print(*found, sep='\\n') if found else print("String not found")`,
+                output: `Player Name?: Sachin Tendulkar
+Score: 200
+Player Name?: Dhoni
+Score: 190
+Player Name?: Virat Kohli
+Score: 148
+Enter the name to be searched: Sachin Tendulkar
+['Sachin Tendulkar', '200']`,
+                hasChart: false
+            },
+            {
+                id: 8,
+                exNo: "EX. NO: 9",
+                dropdownTa: "9. Python உடன் SQL (வயது இறங்குவரிசை)",
+                dropdownEn: "9. Python with SQL (Sort Age Descending)",
+                title: "PYTHON WITH SQLITE3 DATABASE",
+                questionTa: "9. பைத்தான் மூலம் SQL அட்டவணையை உருவாக்கி 10 மாணவர்களின் பெயர் மற்றும் வயதைப் பெற்று, வயதின் இறங்குவரிசையில் (Descending order) வரிசைப்படுத்திக் காண்பிக்கவும்.",
+                questionEn: "9. Create a sql table using python and accept 10 names and age. Sort in descending order of age and display.",
+                aim: "To create an SQLite table using Python, insert records and display them in descending order of age.",
+                code: `import sqlite3
+con = sqlite3.connect("info.db")
+cur = con.cursor()
+cur.execute("CREATE TABLE IF NOT EXISTS student(name TEXT, age INT)")
+for i in range(3):
+    who = input("Enter Name: ")
+    age = int(input("Enter Age: "))
+    cur.execute("INSERT INTO student VALUES (?, ?)", (who, age))
+cur.execute("SELECT * FROM student ORDER BY age DESC")
+print(*cur.fetchall(), sep='\\n')`,
+                output: `Enter Name: Annamalai
+Enter Age: 17
+Enter Name: Ramaa
+Enter Age: 70
+Enter Name: Kumaran
+Enter Age: 30
+('Ramaa', 70)
+('Kumaran', 30)
+('Annamalai', 17)`,
+                hasChart: false
+            },
+            {
+                id: 9,
+                exNo: "EX. NO: 10",
+                dropdownTa: "10. Python வரைகலை - வட்ட விளக்கப்படம் (Pie Chart)",
+                dropdownEn: "10. Python Graphics with Pip (Pie Chart)",
+                title: "PYTHON DATA VISUALIZATION - PIE CHART",
+                questionTa: "10. பட்டியலைப் (List) பயன்படுத்தி ஐந்து பாடங்களின் மதிப்பெண்களைப் பெற்று, அவற்றை வட்ட விளக்கப்படத்தில் (Pie Chart) காண்பிக்கும் பைத்தான் நிரலை எழுதுக.",
+                questionEn: "10. Write a program to get five marks using list and display the marks in pie chart.",
+                aim: "To get five marks using list and display the marks in a pie chart using matplotlib.",
+                code: `import matplotlib.pyplot as plt
+marks = []
+subjects = ["Tamil", "English", "Maths", "Science", "Social"]
+for s in subjects:
+    marks.append(int(input(f"Enter {s} Mark = ")))
+for j in range(len(marks)):
+    print("{}. {} Mark = {}".format(j+1, subjects[j], marks[j]))
+plt.pie(marks, labels=subjects, autopct="%.2f")
+plt.show()`,
+                output: `Enter Tamil Mark = 67
+Enter English Mark = 31
+Enter Maths Mark = 45
+Enter Science Mark = 89
+Enter Social Mark = 73
+1. Tamil Mark = 67
+2. English Mark = 31
+3. Maths Mark = 45
+4. Science Mark = 89
+5. Social Mark = 73`,
+                hasChart: true
+            }
+        ];
+
+        let currentLang = 'ta'; // 'ta' for Tamil, 'en' for English
+        let currentIndex = 0;
+        let lastExecutedOutput = "";
+        let cmEditor = null;
+
+        // Toggle between Tamil and English UI & Questions
+        function toggleLanguage() {
+            currentLang = (currentLang === 'ta') ? 'en' : 'ta';
+            updateLanguageUI();
+            populateDropdown();
+            selectProgram(currentIndex);
+        }
+
+        function updateLanguageUI() {
+            const isTa = currentLang === 'ta';
+            document.getElementById('main-heading').textContent = isTa 
+                ? "கணினி அறிவியல் செய்முறைப் பயிற்சிகள்" 
+                : "12th Computer Science Practical Exercises";
+            document.getElementById('lang-toggle-btn').textContent = isTa ? "🌐 English" : "🌐 தமிழ்";
+            document.getElementById('select-label').textContent = isTa ? "பயிற்சி தேர்வு:" : "Select Exercise:";
+            document.getElementById('code-header-label').textContent = isTa ? "Source Code (நிரல்)" : "Source Code";
+            document.getElementById('reset-btn').textContent = isTa ? "மீட்டமை (Reset)" : "Reset";
+            document.getElementById('output-header-label').textContent = isTa ? "Result (வெளியீடு)" : "Result";
+            document.getElementById('run-btn-text').textContent = isTa ? "Run ❯ (இயக்கு)" : "Run ❯";
+            document.getElementById('print-btn-text').textContent = isTa ? "அச்சிடு (Print Record)" : "Print Record";
+        }
+
+        function populateDropdown() {
+            const select = document.getElementById('program-select');
+            select.innerHTML = '';
+            practicalPrograms.forEach((prog, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = (currentLang === 'ta') ? prog.dropdownTa : prog.dropdownEn;
+                select.appendChild(opt);
+            });
+            select.value = currentIndex;
+        }
+
+        // SVG Pie Chart Generator for Program 10
+        function getChartSVG(labels = ["Tamil", "English", "Maths", "Science", "Social"], values = [67, 31, 45, 89, 73]) {
+            const total = values.reduce((a, b) => a + b, 0) || 1;
+            const colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd'];
+            let cumulativePercent = 0;
+
+            function getCoordinatesForPercent(percent) {
+                const x = Math.cos(2 * Math.PI * percent);
+                const y = Math.sin(2 * Math.PI * percent);
+                return [x, y];
+            }
+
+            let paths = '';
+            let legends = '';
+            values.forEach((val, idx) => {
+                const percent = val / total;
+                const [startX, startY] = getCoordinatesForPercent(cumulativePercent);
+                cumulativePercent += percent;
+                const [endX, endY] = getCoordinatesForPercent(cumulativePercent);
+                const largeArcFlag = percent > 0.5 ? 1 : 0;
+                const color = colors[idx % colors.length];
+                const label = labels[idx] || `Sub ${idx + 1}`;
+                const pctText = (percent * 100).toFixed(2);
+                const pathData = `M 0 0 L ${startX} ${startY} A 1 1 0 ${largeArcFlag} 1 ${endX} ${endY} Z`;
+                paths += `<path d="${pathData}" fill="${color}" stroke="#ffffff" stroke-width="0.02"></path>`;
+                legends += `
+                    <div class="flex items-center gap-1.5 text-xs text-slate-700 font-medium">
+                        <span class="w-3 h-3 rounded-sm inline-block shrink-0" style="background:${color}"></span>
+                        <span>${label}: ${val} (${pctText}%)</span>
+                    </div>`;
+            });
+
+            return `
+                <div class="bg-white border border-slate-300 rounded-lg p-3 flex flex-col sm:flex-row items-center gap-4 shadow-sm">
+                    <svg viewBox="-1.1 -1.1 2.2 2.2" class="w-36 h-36 -rotate-90 shrink-0">
+                        ${paths}
+                    </svg>
+                    <div class="flex flex-col gap-1.5">
+                        <div class="text-xs font-bold text-slate-800 border-b pb-1">Marks Distribution</div>
+                        ${legends}
+                    </div>
+                </div>`;
+        }
+
+        // Initialize CodeMirror, Dropdown & First Program
+        function init() {
+            cmEditor = CodeMirror.fromTextArea(document.getElementById('code-editor'), {
+                mode: "python",
+                theme: "default",
+                lineNumbers: true,
+                indentUnit: 4,
+                tabSize: 4,
+                indentWithTabs: false,
+                autofocus: false,
+                extraKeys: {
+                    "Tab": function(cm) {
+                        cm.replaceSelection("    ", "end");
+                    }
+                }
+            });
+            updateLanguageUI();
+            populateDropdown();
+            selectProgram(0);
+            // Preload real CPython engine in background so Run is instant
+            getPyodideEngine().catch(() => {});
+        }
+
+        // Load selected practical program
+        function selectProgram(index) {
+            currentIndex = parseInt(index, 10);
+            const prog = practicalPrograms[currentIndex];
+
+            document.getElementById('ex-badge').textContent = prog.exNo;
+            document.getElementById('prog-title-badge').textContent = prog.title;
+            document.getElementById('question-text').textContent = (currentLang === 'ta') ? prog.questionTa : prog.questionEn;
+            
+            // Switch syntax mode between SQL (Ex 6 & 7) and Python
+            const isSQL = (currentIndex === 5 || currentIndex === 6);
+            document.getElementById('mode-pill').textContent = isSQL ? "MySQL / SQL" : "Python 3.11";
+            if (cmEditor) {
+                cmEditor.setOption("mode", isSQL ? "text/x-mysql" : "python");
+                cmEditor.setValue(prog.code);
+                setTimeout(() => cmEditor.refresh(), 50);
+            } else {
+                const ta = document.getElementById('code-editor');
+                if (ta) ta.value = prog.code;
+            }
+
+            lastExecutedOutput = prog.output;
+        // Initialize CodeMirror, Dropdown & First Program (With safe fallback if CDN is slow on mobile data)
+        function init() {
+            const ta = document.getElementById('code-editor');
+            if (typeof CodeMirror !== "undefined" && ta) {
+                cmEditor = CodeMirror.fromTextArea(ta, {
+                    mode: "python",
+                    theme: "default",
+                    lineNumbers: true,
+                    lineWrapping: true,
+                    indentUnit: 4,
+                    tabSize: 4,
+                    indentWithTabs: false,
+                    inputStyle: "contenteditable",
+                    spellcheck: false,
+                    autocorrect: false,
+                    autocapitalize: false,
+                    autofocus: false,
+                    extraKeys: {
+                        "Tab": function(cm) {
+                            cm.replaceSelection("    ", "end");
+                        }
+                    }
+                });
+            } else if (ta) {
+                ta.className = "w-full h-full min-h-[300px] p-3 font-mono text-sm outline-none resize-y bg-white text-slate-900";
+            }
+            updateLanguageUI();
+            populateDropdown();
+            selectProgram(0);
+            // Preload real CPython engine in background so Run is instant
+            getPyodideEngine().catch(() => {});
+        }
+        }
+
+        function resetCurrentCode() {
+            selectProgram(currentIndex);
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        // Interactive Command-Prompt Style Inline Input (Works reliably on both Mobile Keyboards & Desktop Enter)
+        function askConsoleInput(promptText, defaultVal) {
+            return new Promise((resolve) => {
+                const consoleLines = document.getElementById('console-lines');
+                const form = document.createElement('form');
+                form.className = "flex items-center text-slate-900 code-font m-0 p-0";
+                form.style.minHeight = "1.5rem";
+
+                const label = document.createElement('span');
+                label.className = "whitespace-pre text-slate-900";
+                label.textContent = promptText;
+
+                const input = document.createElement('input');
+                input.type = "text";
+                input.enterKeyHint = "done";
+                input.autocomplete = "off";
+                input.autocapitalize = "off";
+                input.spellcheck = false;
+                input.className = "bg-transparent border-b border-dashed border-emerald-500 outline-none px-1 m-0 text-emerald-700 font-bold code-font flex-1 caret-slate-900";
+                input.style.minWidth = "60px";
+
+                form.appendChild(label);
+                form.appendChild(input);
+                consoleLines.appendChild(form);
+                
+                // Focus anywhere in console to keep typing naturally like a real terminal
+                const panel = document.getElementById('output-panel');
+                const focusHandler = () => input.focus();
+                panel.addEventListener('click', focusHandler);
+                setTimeout(() => input.focus(), 30);
+
+                let submitted = false;
+                const submit = () => {
+                    if (submitted) return;
+                    submitted = true;
+                    panel.removeEventListener('click', focusHandler);
+                    const val = input.value !== "" ? input.value : defaultVal;
+                    form.outerHTML = `<div class="text-slate-900 code-font"><span class="whitespace-pre text-slate-900">${escapeHTML(promptText)}</span><span class="text-emerald-700 font-bold">${escapeHTML(val)}</span></div>`;
+                    resolve(val);
+                };
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    submit();
+                });
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.keyCode === 13) {
+                        e.preventDefault();
+                        submit();
+                    }
+                });
+            });
+        }
+
+        function appendConsoleLine(text, colorClass = "text-slate-900") {
+            const consoleLines = document.getElementById('console-lines');
+            const div = document.createElement('div');
+            div.className = colorClass;
+            div.textContent = text;
+            consoleLines.appendChild(div);
+        }
+
+        // Real CPython 3.11 (Pyodide) & SQL.js Engines
+        // Real CPython 3.11 (Pyodide) Engine
+        let pyodideInstance = null;
+        let pyodideLoadingPromise = null;
+
+        async function getPyodideEngine() {
+            if (pyodideInstance) return pyodideInstance;
+            if (!pyodideLoadingPromise && typeof loadPyodide !== "undefined") {
+                pyodideLoadingPromise = (async () => {
+                    const py = await loadPyodide({
+                        indexURL: "https://cdn.jsdelivr.net/pyodide/v0.25.1/full/"
+                    });
+                    // Load native sqlite3 package in CPython 3.11
+                    await py.loadPackage(["sqlite3"]);
+                    // Provide clean native matplotlib.pyplot wrapper for Pie/Bar/Line charts
+                    await py.runPythonAsync(`
+import sys, types, json
+from js import window
+
+mpl = types.ModuleType("matplotlib")
+plt = types.ModuleType("matplotlib.pyplot")
+_plot_state = {"type": "pie", "values": [], "labels": [], "title": "Figure 1"}
+
+def pie(x, labels=None, autopct=None, **kwargs):
+    _plot_state["type"] = "pie"
+    _plot_state["values"] = list(x)
+    _plot_state["labels"] = list(labels) if labels is not None else [f"Item {i+1}" for i in range(len(x))]
+
+def bar(x, height, **kwargs):
+    _plot_state["type"] = "bar"
+    _plot_state["labels"] = [str(i) for i in x]
+    _plot_state["values"] = list(height)
+
+def plot(*args, **kwargs):
+    _plot_state["type"] = "line"
+    if len(args) >= 2:
+        _plot_state["labels"] = [str(i) for i in args[0]]
+        _plot_state["values"] = list(args[1])
+    elif len(args) == 1:
+        _plot_state["values"] = list(args[0])
+        _plot_state["labels"] = [str(i+1) for i in range(len(args[0]))]
+
+def title(t, **kwargs):
+    _plot_state["title"] = str(t)
+
+def xlabel(*args, **kwargs): pass
+def ylabel(*args, **kwargs): pass
+
+def show():
+    window._renderPythonPlotFromJson(json.dumps(_plot_state))
+
+plt.pie = pie
+plt.bar = bar
+plt.plot = plot
+plt.title = title
+plt.xlabel = xlabel
+plt.ylabel = ylabel
+plt.show = show
+mpl.pyplot = plt
+sys.modules["matplotlib"] = mpl
+sys.modules["matplotlib.pyplot"] = plt
+`);
+                    pyodideInstance = py;
+                    const badge = document.getElementById('engine-badge');
+                    if (badge) badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> CPython 3.11 + SQL Ready`;
+                    return py;
+                })();
+            }
+            return pyodideLoadingPromise;
+        }
+
+        window._renderPythonPlotFromJson = function(jsonStr) {
+            try {
+                const state = JSON.parse(jsonStr);
+                const chartDiv = document.getElementById('output-chart');
+                if (!chartDiv) return;
+
+                if (state.type === 'pie') {
+                    chartDiv.innerHTML = getChartSVG(state.labels, state.values);
+                } else if (state.type === 'bar' || state.type === 'line') {
+                    const maxVal = Math.max(...state.values, 1);
+                    const barsHTML = state.values.map((v, idx) => {
+                        const pct = Math.round((v / maxVal) * 100);
+                        const lbl = state.labels[idx] || (idx + 1);
+                        return `
+                            <div class="flex flex-col items-center flex-1 gap-1">
+                                <span class="text-[10px] font-bold text-slate-700">${v}</span>
+                                <div class="w-full bg-slate-100 rounded-t h-28 flex items-end justify-center p-1">
+                                    <div class="w-4/5 bg-indigo-600 rounded-t transition-all" style="height:${pct}%"></div>
+                                </div>
+                                <span class="text-[10px] font-semibold text-slate-600 truncate max-w-[50px]">${escapeHTML(lbl)}</span>
+                            </div>`;
+                    }).join('');
+                    chartDiv.innerHTML = `
+                        <div class="bg-white border border-slate-300 rounded-lg p-3 w-full max-w-md shadow-sm">
+                            <div class="text-xs font-bold text-slate-800 border-b pb-1 mb-2 text-center">${escapeHTML(state.title || 'Matplotlib Chart')}</div>
+                            <div class="flex items-end justify-between gap-2 pt-2">${barsHTML}</div>
+                        </div>`;
+                }
+            } catch (e) {
+                console.error("Plot render error:", e);
+            }
+        };
+
+        function renderW3SqlTable(columns, rows) {
+            const consoleLines = document.getElementById('console-lines');
+            const table = document.createElement('table');
+            table.className = 'w3-sql-table';
+            const thead = document.createElement('thead');
+            const trHead = document.createElement('tr');
+            columns.forEach(c => {
+                const th = document.createElement('th');
+                th.textContent = c;
+                trHead.appendChild(th);
+            });
+            thead.appendChild(trHead);
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+            rows.forEach(r => {
+                const tr = document.createElement('tr');
+                r.forEach(cell => {
+                    const td = document.createElement('td');
+                    td.textContent = cell === null ? 'NULL' : cell;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            consoleLines.appendChild(table);
+        }
+
+        function formatAsciiSqlTable(columns, rows) {
+            const widths = columns.map((c, i) => Math.max(c.length, ...rows.map(r => String(r[i] === null ? 'NULL' : r[i]).length)));
+            const sep = '+' + widths.map(w => '-'.repeat(w + 2)).join('+') + '+';
+            const header = '|' + columns.map((c, i) => ' ' + c.padEnd(widths[i]) + ' ').join('|') + '|';
+            const body = rows.map(r => '|' + r.map((cell, i) => ' ' + String(cell === null ? 'NULL' : cell).padEnd(widths[i]) + ' ').join('|') + '|').join('\n');
+            return [sep, header, sep, body, sep].join('\n');
+        }
+
+        // Native Zero-Dependency MySQL/SQL Simulator Engine (Handles CREATE, INSERT, ALTER, UPDATE, DELETE, SELECT, WHERE, GROUP BY, ORDER BY, DISTINCT, IS NULL)
+        function executeRealSqlScript(sqlScript) {
+            const tables = {};
+            const statements = sqlScript
+                .replace(/--.*$/gm, '')
+                .split(";")
+                .map(s => s.trim())
+                .filter(s => s.length > 0);
+
+            if (statements.length === 0) {
+                throw new Error("SQL Syntax Error: No valid SQL statement found. End statements with ';'");
+            }
+
+            let asciiOutputs = [];
+
+            function splitTopLevelCommas(str) {
+                const parts = [];
+                let current = '';
+                let inQuote = false;
+                let quoteChar = '';
+                let depth = 0;
+                for (let ch of str) {
+                    if ((ch === "'" || ch === '"') && !inQuote) {
+                        inQuote = true; quoteChar = ch; current += ch;
+                    } else if (ch === quoteChar && inQuote) {
+                        inQuote = false; current += ch;
+                    } else if (!inQuote && ch === '(') {
+                        depth++; current += ch;
+                    } else if (!inQuote && ch === ')') {
+                        depth--; current += ch;
+                    } else if (!inQuote && ch === ',' && depth === 0) {
+                        parts.push(current.trim());
+                        current = '';
+                    } else {
+                        current += ch;
+                    }
+                }
+                if (current.trim()) parts.push(current.trim());
+                return parts;
+            }
+
+            function parseValue(token) {
+                token = token.trim();
+                if (/^null$/i.test(token)) return null;
+                if ((token.startsWith("'") && token.endsWith("'")) || (token.startsWith('"') && token.endsWith('"'))) {
+                    return token.slice(1, -1);
+                }
+                if (!isNaN(token) && token !== '') return Number(token);
+                return token;
+            }
+
+            function findTable(name) {
+                const key = Object.keys(tables).find(k => k.toLowerCase() === name.toLowerCase());
+                if (!key) throw new Error(`Table '${name}' doesn't exist`);
+                return tables[key];
+            }
+
+            function evaluateWhere(row, columns, whereClause) {
+                if (!whereClause) return true;
+                const conditions = whereClause.split(/\s+AND\s+/i);
+                return conditions.every(cond => {
+                    cond = cond.trim();
+                    const nullMatch = cond.match(/^(\w+)\s+IS\s+(NOT\s+)?NULL$/i);
+                    if (nullMatch) {
+                        const colIdx = columns.findIndex(c => c.toLowerCase() === nullMatch[1].toLowerCase());
+                        if (colIdx === -1) throw new Error(`Unknown column '${nullMatch[1]}' in WHERE clause`);
+                        const isNot = Boolean(nullMatch[2]);
+                        return isNot ? row[colIdx] !== null : row[colIdx] === null;
+                    }
+                    const opMatch = cond.match(/^(\w+)\s*(>=|<=|!=|<>|=|>|<)\s*(.+)$/);
+                    if (!opMatch) return true;
+                    const [, colName, op, rawVal] = opMatch;
+                    const colIdx = columns.findIndex(c => c.toLowerCase() === colName.toLowerCase());
+                    if (colIdx === -1) throw new Error(`Unknown column '${colName}' in WHERE clause`);
+                    const cellVal = row[colIdx];
+                    if (cellVal === null) return false;
+                    const targetVal = parseValue(rawVal);
+                    if (op === '=') return String(cellVal).toLowerCase() === String(targetVal).toLowerCase();
+                    if (op === '!=' || op === '<>') return String(cellVal).toLowerCase() !== String(targetVal).toLowerCase();
+                    if (op === '>') return cellVal > targetVal;
+                    if (op === '<') return cellVal < targetVal;
+                    if (op === '>=') return cellVal >= targetVal;
+                    if (op === '<=') return cellVal <= targetVal;
+                    return true;
+                });
+            }
+
+            for (let rawStmt of statements) {
+                // 1. CREATE TABLE
+                const createMatch = rawStmt.match(/^CREATE\s+TABLE\s+(\w+)\s*\(([\s\S]+)\)$/i);
+                if (createMatch) {
+                    const tName = createMatch[1];
+                    const colDefs = splitTopLevelCommas(createMatch[2]);
+                    const cols = colDefs.map(def => def.split(/\s+/)[0]);
+                    tables[tName] = { columns: cols, rows: [] };
+                    appendConsoleLine(`✓ Query OK: Table '${tName}' created.`, "text-emerald-700 font-semibold text-xs");
+                    asciiOutputs.push(`Query OK, 0 rows affected (Table ${tName} created)`);
+                    continue;
+                }
+
+                // 2. INSERT INTO
+                const insertMatch = rawStmt.match(/^INSERT\s+INTO\s+(\w+)(?:\s*\(([^)]+)\))?\s+VALUES\s*([\s\S]+)$/i);
+                if (insertMatch) {
+                    const tbl = findTable(insertMatch[1]);
+                    const targetCols = insertMatch[2]
+                        ? insertMatch[2].split(',').map(c => c.trim())
+                        : tbl.columns;
+                    const tupleMatches = [...insertMatch[3].matchAll(/\(([^()]+)\)/g)];
+                    if (tupleMatches.length === 0) throw new Error(`SQL Syntax Error in INSERT: ${rawStmt}`);
+                    tupleMatches.forEach(m => {
+                        const vals = splitTopLevelCommas(m[1]).map(parseValue);
+                        const newRow = new Array(tbl.columns.length).fill(null);
+                        targetCols.forEach((cName, idx) => {
+                            const cIdx = tbl.columns.findIndex(c => c.toLowerCase() === cName.toLowerCase());
+                            if (cIdx === -1) throw new Error(`Unknown column '${cName}'`);
+                            newRow[cIdx] = vals[idx] !== undefined ? vals[idx] : null;
+                        });
+                        tbl.rows.push(newRow);
+                    });
+                    appendConsoleLine(`✓ Query OK: ${tupleMatches.length} row(s) inserted into '${insertMatch[1]}'.`, "text-emerald-700 font-semibold text-xs");
+                    asciiOutputs.push(`Query OK, ${tupleMatches.length} row(s) affected`);
+                    continue;
+                }
+
+                // 3. ALTER TABLE ADD
+                const alterMatch = rawStmt.match(/^ALTER\s+TABLE\s+(\w+)\s+ADD\s*\(?(\w+)\s+[^)]+\)?$/i);
+                if (alterMatch) {
+                    const tbl = findTable(alterMatch[1]);
+                    const newCol = alterMatch[2];
+                    tbl.columns.push(newCol);
+                    tbl.rows.forEach(r => r.push(null));
+                    appendConsoleLine(`✓ Query OK: Column '${newCol}' added to '${alterMatch[1]}'.`, "text-emerald-700 font-semibold text-xs");
+                    asciiOutputs.push(`Query OK, 0 rows affected (Column ${newCol} added)`);
+                    continue;
+                }
+
+                // 4. UPDATE SET WHERE
+                const updateMatch = rawStmt.match(/^UPDATE\s+(\w+)\s+SET\s+(.+?)(?:\s+WHERE\s+(.+))?$/i);
+                if (updateMatch) {
+                    const tbl = findTable(updateMatch[1]);
+                    const assignments = splitTopLevelCommas(updateMatch[2]).map(pair => {
+                        const [k, v] = pair.split('=');
+                        const cIdx = tbl.columns.findIndex(c => c.toLowerCase() === k.trim().toLowerCase());
+                        if (cIdx === -1) throw new Error(`Unknown column '${k.trim()}'`);
+                        return { cIdx, val: parseValue(v) };
+                    });
+                    let updatedCount = 0;
+                    tbl.rows.forEach(row => {
+                        if (evaluateWhere(row, tbl.columns, updateMatch[3])) {
+                            assignments.forEach(a => { row[a.cIdx] = a.val; });
+                            updatedCount++;
+                        }
+                    });
+                    appendConsoleLine(`✓ Query OK: ${updatedCount} row(s) updated in '${updateMatch[1]}'.`, "text-emerald-700 font-semibold text-xs");
+                    asciiOutputs.push(`Query OK, ${updatedCount} row(s) affected`);
+                    continue;
+                }
+
+                // 5. SELECT
+                const selectMatch = rawStmt.match(/^SELECT\s+(DISTINCT\s+)?(.+?)\s+FROM\s+(\w+)(?:\s+WHERE\s+(.+?))?(?:\s+GROUP\s+BY\s+(\w+))?(?:\s+ORDER\s+BY\s+(\w+)(?:\s+(ASC|DESC))?)?$/i);
+                if (selectMatch) {
+                    const isDistinct = Boolean(selectMatch[1]);
+                    const selectColsRaw = selectMatch[2].trim();
+                    const tbl = findTable(selectMatch[3]);
+                    const whereClause = selectMatch[4];
+                    const groupByCol = selectMatch[5];
+                    const orderByCol = selectMatch[6];
+                    const orderDir = (selectMatch[7] || 'ASC').toUpperCase();
+
+                    let filtered = tbl.rows.filter(r => evaluateWhere(r, tbl.columns, whereClause)).map(r => [...r]);
+
+                    if (groupByCol) {
+                        const gIdx = tbl.columns.findIndex(c => c.toLowerCase() === groupByCol.toLowerCase());
+                        if (gIdx === -1) throw new Error(`Unknown column '${groupByCol}' in GROUP BY`);
+                        const seen = new Set();
+                        filtered = filtered.filter(r => {
+                            const key = String(r[gIdx]);
+                            if (seen.has(key)) return false;
+                            seen.add(key);
+                            return true;
+                        });
+                    }
+
+                    if (orderByCol) {
+                        const oIdx = tbl.columns.findIndex(c => c.toLowerCase() === orderByCol.toLowerCase());
+                        if (oIdx === -1) throw new Error(`Unknown column '${orderByCol}' in ORDER BY`);
+                        filtered.sort((a, b) => {
+                            if (a[oIdx] === b[oIdx]) return 0;
+                            const cmp = a[oIdx] > b[oIdx] ? 1 : -1;
+                            return orderDir === 'DESC' ? -cmp : cmp;
+                        });
+                    }
+
+                    let outCols = tbl.columns;
+                    let colIndices = tbl.columns.map((_, i) => i);
+                    if (selectColsRaw !== '*') {
+                        const reqCols = selectColsRaw.split(',').map(c => c.trim());
+                        colIndices = reqCols.map(rc => {
+                            const idx = tbl.columns.findIndex(c => c.toLowerCase() === rc.toLowerCase());
+                            if (idx === -1) throw new Error(`Unknown column '${rc}' in field list`);
+                            return idx;
+                        });
+                        outCols = colIndices.map(i => tbl.columns[i]);
+                    }
+
+                    let projected = filtered.map(r => colIndices.map(i => r[i]));
+                    if (isDistinct) {
+                        const seenRows = new Set();
+                        projected = projected.filter(r => {
+                            const sig = JSON.stringify(r);
+                            if (seenRows.has(sig)) return false;
+                            seenRows.add(sig);
+                            return true;
+                        });
+                    }
+
+                    if (projected.length === 0) {
+                        appendConsoleLine("Empty set (0.00 sec)", "text-slate-500 italic text-xs my-1");
+                        asciiOutputs.push("Empty set (0.00 sec)");
+                    } else {
+                        renderW3SqlTable(outCols, projected);
+                        asciiOutputs.push(formatAsciiSqlTable(outCols, projected));
+                    }
+                    continue;
+                }
+
+                // 6. DESC / DESCRIBE
+                const descMatch = rawStmt.match(/^(?:DESC|DESCRIBE)\s+(\w+)$/i);
+                if (descMatch) {
+                    const tbl = findTable(descMatch[1]);
+                    const descRows = tbl.columns.map(c => [c, "VARCHAR/INT", "YES", "", "NULL"]);
+                    renderW3SqlTable(["Field", "Type", "Null", "Key", "Default"], descRows);
+                    asciiOutputs.push(formatAsciiSqlTable(["Field", "Type", "Null", "Key", "Default"], descRows));
+                    continue;
+                }
+
+                throw new Error(`SQL Syntax Error near: "${rawStmt}"`);
+            }
+
+            return asciiOutputs.join("\n\n");
+        }
+
+        // Real Native CPython 3.11 Execution via Pyodide (Supports open(..., newline=''), csv, sqlite3, matplotlib, interactive input())
+        async function runRealPython(userCode) {
+            const py = await getPyodideEngine();
+            if (!py) throw new Error("Python Compiler is initializing, please click Run again in a moment.");
+
+            // Clean old info.db if re-running SQLite script cleanly
+            try { py.FS.unlink("info.db"); } catch (e) {}
+
+            let transcript = [];
+            window._pyAskInput = async function(promptText) {
+                const pStr = promptText !== undefined && promptText !== null ? String(promptText) : "";
+                const val = await askConsoleInput(pStr || "Input: ", "");
+                transcript.push(pStr + val);
+                return val;
+            };
+
+            window._pyWriteOut = function(text) {
+                const str = String(text);
+                if (str.endsWith("\n")) {
+                    const clean = str.slice(0, -1);
+                    appendConsoleLine(clean);
+                    transcript.push(clean);
+                } else if (str.length > 0) {
+                    appendConsoleLine(str);
+                    transcript.push(str);
+                }
+            };
+
+            py.globals.set("_user_code_str", userCode);
+
+            await py.runPythonAsync(`
+import sys, builtins, traceback
+from js import window
+
+class _JSConsoleOut:
+    def __init__(self):
+        self.buf = ""
+    def write(self, s):
+        self.buf += s
+        while "\\n" in self.buf:
+            line, self.buf = self.buf.split("\\n", 1)
+            window._pyWriteOut(line + "\\n")
+    def flush(self):
+        if self.buf:
+            window._pyWriteOut(self.buf)
+            self.buf = ""
+
+_out = _JSConsoleOut()
+sys.stdout = _out
+sys.stderr = _out
+
+# Transform synchronous input() calls inside user code to await _async_input() so interactive console works naturally!
+import ast
+
+class _AsyncInputTransformer(ast.NodeTransformer):
+    def visit_Call(self, node):
+        self.generic_visit(node)
+        if isinstance(node.func, ast.Name) and node.func.id == "input":
+            return ast.Await(value=ast.Call(
+                func=ast.Name(id="_async_input", ctx=ast.Load()),
+                args=node.args,
+                keywords=node.keywords
+            ))
+        if isinstance(node.func, ast.Attribute) and node.func.attr in _async_methods:
+            return ast.Await(value=node)
+        if isinstance(node.func, ast.Name) and node.func.id in _async_methods:
+            return ast.Await(value=node)
+        return node
+
+    def visit_FunctionDef(self, node):
+        has_inp = any(
+            (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "input") or
+            (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in _async_methods)
+            for n in ast.walk(node)
+        )
+        self.generic_visit(node)
+        if has_inp:
+            async_fn = ast.AsyncFunctionDef(
+                name=node.name,
+                args=node.args,
+                body=node.body,
+                decorator_list=node.decorator_list,
+                returns=node.returns,
+                type_comment=getattr(node, "type_comment", None)
+            )
+            return ast.copy_location(async_fn, node)
+        return node
+
+async def _async_input(prompt=""):
+    _out.flush()
+    return await window._pyAskInput(str(prompt))
+
+_tree = ast.parse(_user_code_str, filename="<program.py>", mode="exec")
+_async_methods = set()
+for _n in ast.walk(_tree):
+    if isinstance(_n, ast.FunctionDef):
+        if any(isinstance(_c, ast.Call) and isinstance(_c.func, ast.Name) and _c.func.id == "input" for _c in ast.walk(_n)):
+            _async_methods.add(_n.name)
+
+_tree = _AsyncInputTransformer().visit(_tree)
+ast.fix_missing_locations(_tree)
+
+# Wrap top-level statements inside an async runner function so top-level await works cleanly
+_runner_fn = ast.AsyncFunctionDef(
+    name="__w3_main_runner__",
+    args=ast.arguments(posonlyargs=[], args=[], vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None, defaults=[]),
+    body=_tree.body,
+    decorator_list=[],
+    returns=None
+)
+_mod = ast.Module(body=[_runner_fn], type_ignores=[])
+ast.fix_missing_locations(_mod)
+
+_ns = {"__name__": "__main__", "_async_input": _async_input}
+exec(compile(_mod, "<program.py>", "exec"), _ns)
+await _ns["__w3_main_runner__"]()
+_out.flush()
+`);
+
+            return transcript.join("\n");
+        }
+
+        // Universal Live Execution Engine (Natural W3Schools Style Python 3.11 + SQL Compiler)
+        async function runCode() {
+            const prog = practicalPrograms[currentIndex];
+            const ta = document.getElementById('code-editor');
+            const userCode = cmEditor ? cmEditor.getValue() : (ta ? ta.value : prog.code);
+            const consoleLines = document.getElementById('console-lines');
+            const chartDiv = document.getElementById('output-chart');
+            const status = document.getElementById('run-status');
+
+            consoleLines.innerHTML = '';
+            chartDiv.innerHTML = '';
+            status.textContent = (currentLang === 'ta') ? "இயங்குகிறது (Compiling & Running)..." : "Compiling & Running...";
+            status.className = "text-xs font-bold text-amber-600";
+
+            const isSQLMode = (currentIndex === 5 || currentIndex === 6) && !/\b(import|def|print|for|while|class)\b/.test(userCode);
+
+            try {
+                let finalOutput = "";
+                if (isSQLMode) {
+                    finalOutput = executeRealSqlScript(userCode);
+                } else {
+                    if (!pyodideInstance) {
+                        appendConsoleLine(currentLang === 'ta' ? "Python 3.11 தொகுப்பி தயாராகிறது, ஒரு நொடி காத்திருக்கவும்..." : "Initializing native Python 3.11 compiler...", "text-slate-500 italic text-xs");
+                    }
+                    finalOutput = await runRealPython(userCode);
+                    if (!pyodideInstance && consoleLines.firstChild) {
+                        consoleLines.firstChild.remove();
+                    }
+                }
+
+                lastExecutedOutput = finalOutput;
+                status.textContent = (currentLang === 'ta') ? "வெற்றிகரமாக இயங்கியது ✓" : "Executed Successfully ✓";
+                status.className = "text-xs font-bold text-emerald-700";
+            } catch (err) {
+                // Clean up Python traceback to show clear exact line & error message
+                let errMsg = String(err);
+                const pyErrMatch = errMsg.match(/File "<program\.py>", line (\d+)[\s\S]*$/);
+                if (pyErrMatch) {
+                    errMsg = pyErrMatch[0];
+                }
+                appendConsoleLine("❌ பிழை (Error Detected):", "text-rose-700 font-bold");
+                appendConsoleLine(errMsg, "text-rose-800 bg-rose-50 p-2.5 rounded border border-rose-300 mt-1 text-xs");
+                lastExecutedOutput = "Error:\n" + errMsg;
+                status.textContent = (currentLang === 'ta') ? "பிழை கண்டறியப்பட்டது (Error) ✗" : "Syntax / Runtime Error ✗";
+                status.className = "text-xs font-bold text-rose-600";
+            }
+        }
+
+        // Populate Print Notebook View and Show HD Preview Modal First
+        function openPrintPreview() {
+            const prog = practicalPrograms[currentIndex];
+            const ta = document.getElementById('code-editor');
+            const editedCode = cmEditor ? cmEditor.getValue() : (ta ? ta.value : prog.code);
+            const dateVal = document.getElementById('date-input').value;
+
+            // Right Page (Ruled Notebook: Title, Aim, Coding, Conclusion)
+            document.getElementById('print-ex-no').textContent = prog.exNo;
+            document.getElementById('print-date').textContent = "DATE: " + dateVal;
+            document.getElementById('print-title').textContent = prog.title;
+            document.getElementById('print-aim').textContent = prog.aim;
+            document.getElementById('print-code').textContent = editedCode;
+
+            // Left Page (Unruled White Sheet: Live Executed Output Only)
+            document.getElementById('print-output-text').textContent = lastExecutedOutput || prog.output;
+            const printChart = document.getElementById('print-output-chart');
+            if (prog.hasChart || editedCode.includes('matplotlib') || editedCode.includes('plt.')) {
+                const screenChart = document.getElementById('output-chart');
+                printChart.innerHTML = screenChart.innerHTML ? screenChart.innerHTML : getChartSVG();
+            } else {
+                printChart.innerHTML = '';
+            }
+
+            // Copy formatted print sheet into interactive preview modal
+            const printAreaHTML = document.getElementById('print-area').innerHTML;
+            document.getElementById('preview-notebook-container').innerHTML = printAreaHTML;
+
+            document.getElementById('print-preview-modal').classList.add('active');
+        }
+
+        function closePrintPreview() {
+            document.getElementById('print-preview-modal').classList.remove('active');
+        }
+
+        function triggerActualPrint() {
+            // Close preview modal first so dark backdrop cannot bleed into print spooler
+            closePrintPreview();
+            setTimeout(() => {
+                try {
+                    window.focus();
+                    if (typeof window.print === "function") {
+                        window.print();
+                    } else {
+                        document.execCommand("print", false, null);
+                    }
+                } catch (e) {
+                    console.error("Print error:", e);
+                }
+            }, 200);
+        }
+
+        if (document.readyState === "complete") {
+            init();
+        } else {
+            window.addEventListener("load", init);
+        }
+    </script>
+</body>
+</html>
